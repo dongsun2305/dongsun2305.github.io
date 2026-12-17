@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Quoc Bao | Supply Chain & Data Analytics</title>
+<meta name="description" content="Nguyen Quoc Bao - Logistics and Supply Chain Management student at UTH, Ho Chi Minh City. Supply chain planning, data analytics and Power BI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d9531e'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>QB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1917; --muted: #57534e; --soft: #78716c; --line: #e7e5e4;
+    --bg: #ffffff; --bg-alt: #faf8f6; --accent: #d9531e; --accent-dark: #b8441a; --accent-soft: #fdf0ea;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 16px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .brand { font-weight: 700; color: var(--ink); }
+  nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); font-size: 15px; font-weight: 500; }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+  .hero { background: var(--bg-alt); padding: 72px 0; }
+  .hero .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; }
+  .avatar { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #f08a4b, var(--accent-dark)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; letter-spacing: 1px; box-shadow: 0 10px 30px rgba(185,68,26,.25); }
+  .hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.5px; }
+  .role { color: var(--accent); font-weight: 600; font-size: 18px; margin-bottom: 16px; }
+  .hero p { color: var(--muted); margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; }
+  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-dark); color: #fff; }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  section { padding: 64px 0; }
+  section:nth-of-type(even) { background: var(--bg-alt); }
+  h2 { font-size: 30px; margin: 0 0 32px; letter-spacing: -.3px; }
+
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid var(--line); }
+  .timeline > li { position: relative; padding-bottom: 32px; }
+  .timeline > li:last-child { padding-bottom: 0; }
+  .timeline > li::before { content: ""; position: absolute; left: -31px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .head h3 { font-size: 18px; margin: 0; }
+  .date { color: var(--soft); font-size: 14px; white-space: nowrap; }
+  .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+  .timeline ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .timeline ul li { margin-bottom: 6px; }
+  .timeline ul b { color: var(--ink); font-weight: 600; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+  .card.feature { grid-column: 1 / -1; }
+  .card .tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--accent); margin-bottom: 6px; }
+  .card h3 { font-size: 19px; margin: 0 0 4px; }
+  .card .org { margin-bottom: 12px; }
+  .card p, .card ul { color: var(--muted); margin: 0 0 12px; }
+  .card ul { padding-left: 18px; }
+  .card img { width: 100%; border-radius: 8px; border: 1px solid var(--line); margin: 4px 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 500; }
+  .card .more { margin-top: 16px; font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: 180px 1fr; gap: 14px 24px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--soft); font-size: 14px; text-align: center; }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .hero { padding: 48px 0; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 24px; text-align: left; }
+    .avatar { width: 120px; height: 120px; font-size: 40px; }
+    .hero h1 { font-size: 34px; }
+    .cards { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 4px; }
+    .skills dd { margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Nguyen Quoc Bao</a>
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="avatar" aria-hidden="true">QB</div>
+    <div>
+      <h1>Nguyen Quoc Bao</h1>
+      <div class="role">Supply Chain &amp; Data Analytics</div>
+      <p>I study Logistics and Supply Chain Management at the University of Transport Ho Chi Minh City (UTH). My interests are supply chain planning, procurement and the analytics behind them: demand forecasting, MRP/DRP replenishment, network design and Power BI reporting. Outside class I lead the organizing team of the Vietnam Supply Chain Challenge 2027.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn</a>
+        <a class="btn" href="https://github.com/dongsun2305" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+          GitHub</a>
+        <a class="btn" href="mailto:nqbao.vscc@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>
+          Email</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li>
+        <div class="head"><h3>Bachelor of Logistics and Supply Chain Management</h3><span class="date">2024 - Present (expected 2028)</span></div>
+        <div class="org">University of Transport Ho Chi Minh City (UTH) · Ho Chi Minh City, Vietnam</div>
+        <ul>
+          <li><b>GPA:</b> 3.71 / 4.00</li>
+          <li><b>Honors:</b> Five-Good Student Award (Institute Level), academic year 2024-2025; Academic Encouragement Scholarship, semester 1, 2024-2025</li>
+        </ul>
+      </li>
+      <li>
+        <div class="head"><h3>Certifications</h3></div>
+        <ul>
+          <li>Power BI for Data Analytics in Supply Chain - VILAS (2026, Passed with Distinction)</li>
+          <li>Supply Chain Analyst - VILAS (06/2026)</li>
+          <li>Google Data Analytics Professional Certificate - Google (03/2026)</li>
+          <li>Microsoft Excel: BI with Power Query &amp; DAX - Maven Analytics (01/2026)</li>
+          <li>Power BI Desktop for Business Intelligence - Udemy (2026)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Leadership Experience</h2>
+    <ul class="timeline">
+      <li>
+        <div class="head"><h3>Co-Project Leader</h3><span class="date">Aug 2026 - Present</span></div>
+        <div class="org">Vietnam Supply Chain Challenge 2027 · VILAS Supply Chain Club</div>
+        <ul>
+          <li><b>Project leadership:</b> Lead end-to-end planning and execution of the competition, overseeing the Academy and HR &amp; Operations teams (15+ members) within a 30+ member organizing committee.</li>
+          <li><b>Workflow:</b> Built standardized tracking sheets, a resource-loading plan and a contestant management sheet, keeping 1,000+ registrants and 500 official contestants on plan.</li>
+          <li><b>Contestant acquisition:</b> Ran the sales strategy that secured 123 paid teams (53% registration-to-payment conversion), up from 119 in the previous edition.</li>
+          <li><b>Academic program:</b> Developed the strategy for two training phases, including Phase 1 on The Fresh Connection (feedback above 4.8/5.0), and set the direction for the competition's business case challenge.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="head"><h3>Head of Human Resources &amp; Operations</h3><span class="date">May 2026 - Aug 2026</span></div>
+        <div class="org">Asia Supply Chain Career Events #29 and #30</div>
+        <ul>
+          <li><b>Resource planning:</b> Directed a 5-member team to build a resource map with project leaders and department heads, with zero staffing gaps across all event stages.</li>
+          <li><b>Process:</b> Wrote the department's operational plans and led Mailchimp training, setting up its first standardized email workflow for partner and attendee communications.</li>
+          <li><b>On-site execution:</b> Coordinated events for 200+ participants and resolved bottlenecks in real time to keep the program on schedule.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="cards">
+      <article class="card feature">
+        <div class="tag">Power BI · Featured</div>
+        <h3>Supply Chain Service Level Analytics - AtliQ Mart</h3>
+        <div class="org">VILAS · Power BI for Data Analytics in Supply Chain</div>
+        <img src="https://raw.githubusercontent.com/dongsun2305/atliq-mart-supply-chain-analytics/main/images/01_dashboard.png" alt="AtliQ Mart Power BI dashboard showing OTIF, On-Time, In-Full, LIFR and VOFR against targets" loading="lazy">
+        <ul>
+          <li>Seven-page Power BI report (star schema, 83 DAX measures) analyzing 31,729 orders and 57,096 order lines for OTIF, line fill rate and volume fill rate.</li>
+          <li>Found a 36.9-pp OTIF gap (29.0% vs. a 65.9% target) and traced failures to a few late-heavy customers and short-heavy branches; on-time-but-short orders were the largest failure group (42%).</li>
+          <li>Built a What-if model showing that late and short orders must both improve by about 58% to reach target; validated headline KPIs against raw data in Python.</li>
+        </ul>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Data Modeling</span><span class="chip">Python</span></div>
+        <a class="more" href="https://github.com/dongsun2305/atliq-mart-supply-chain-analytics" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <div class="tag">Network Design · Jun 2026</div>
+        <h3>Distribution Center Location Optimization</h3>
+        <div class="org">VILAS · Supply Chain Analyst capstone (CRISP-DM)</div>
+        <ul>
+          <li>Co-developed a 6-month demand forecast for a 52-customer FMCG network, choosing Simple Exponential Smoothing over Moving Average (RMSE 19,730 vs. 20,963).</li>
+          <li>Built a weighted Center-of-Gravity model in Excel Solver and a 6-criteria AHP framework (consistency index 3%), recommending a site within 0.86% of the optimal transport cost.</li>
+        </ul>
+        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Excel Solver</span><span class="chip">AHP</span></div>
+      </article>
+      <article class="card">
+        <div class="tag">Case Competition · 2026</div>
+        <h3>LOGISTIHUB 2026: Distribution Decode</h3>
+        <div class="org">Second Runner-Up among 150+ teams</div>
+        <ul>
+          <li>Applied K-means clustering to choose facility locations and segment customer demand for a fertilizer company.</li>
+          <li>Built MRP/DRP ordering schedules and solved a CVRP-PD routing model (milk run and backhaul) for a retail company and an EV-battery company.</li>
+        </ul>
+        <div class="chips"><span class="chip">K-means</span><span class="chip">MRP/DRP</span><span class="chip">Vehicle Routing</span></div>
+      </article>
+      <article class="card">
+        <div class="tag">Case Competition · 2025</div>
+        <h3>LOGICHAIN 2025: The Revomotion</h3>
+        <div class="org">Top 40 among 500+ teams</div>
+        <ul>
+          <li>Analyzed an end-to-end procurement and operations case for an automotive parts manufacturer.</li>
+          <li>Applied MPS-MRP and proposed procurement cost optimization strategies.</li>
+        </ul>
+        <div class="chips"><span class="chip">Procurement</span><span class="chip">MPS-MRP</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap">
+    <h2>Honors &amp; Awards</h2>
+    <ul class="timeline">
+      <li><div class="head"><h3>Second Runner-Up - LOGISTIHUB 2026: Distribution Decode</h3><span class="date">2026</span></div><div class="org">Among 150+ teams</div></li>
+      <li><div class="head"><h3>Top 40 - LOGICHAIN 2025: The Revomotion</h3><span class="date">2025</span></div><div class="org">Among 500+ teams</div></li>
+      <li><div class="head"><h3>Five-Good Student Award (Institute Level)</h3><span class="date">2024-2025</span></div><div class="org">University of Transport Ho Chi Minh City</div></li>
+      <li><div class="head"><h3>Academic Encouragement Scholarship</h3><span class="date">Semester 1, 2024-2025</span></div><div class="org">University of Transport Ho Chi Minh City</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Analytics &amp; BI</dt><dd>Power BI, Power Query, DAX, Excel 365 (Power Pivot, Solver), SQL, Python</dd>
+      <dt>Supply chain methods</dt><dd>Demand forecasting, MRP/DRP and MPS planning, network design (Center of Gravity, AHP), vehicle routing, OTIF and fill-rate analysis</dd>
+      <dt>Project management</dt><dd>Workflow and tracking systems, resource planning, team leadership</dd>
+      <dt>Languages</dt><dd>Vietnamese (native), English (professional working proficiency)</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Nguyen Quoc Bao · Ho Chi Minh City, Vietnam · <a href="mailto:nqbao.vscc@gmail.com">nqbao.vscc@gmail.com</a></div>
+</footer>
+
+</body>
+</html>
