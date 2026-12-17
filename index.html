@@ -30,7 +30,7 @@
 
   .hero { background: var(--bg-alt); padding: 72px 0; }
   .hero .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; }
-  .avatar { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #f08a4b, var(--accent-dark)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; letter-spacing: 1px; box-shadow: 0 10px 30px rgba(185,68,26,.25); }
+  .avatar { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(185,68,26,.25); }
   .hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.5px; }
   .role { color: var(--accent); font-weight: 600; font-size: 18px; margin-bottom: 16px; }
   .hero p { color: var(--muted); margin: 0 0 24px; }
@@ -80,7 +80,7 @@
     nav ul { display: none; }
     .hero { padding: 48px 0; }
     .hero .wrap { grid-template-columns: 1fr; gap: 24px; text-align: left; }
-    .avatar { width: 120px; height: 120px; font-size: 40px; }
+    .avatar { width: 140px; height: 140px; }
     .hero h1 { font-size: 34px; }
     .cards { grid-template-columns: 1fr; }
     .skills { grid-template-columns: 1fr; gap: 4px; }
@@ -105,11 +105,11 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="avatar" aria-hidden="true">QB</div>
+    <img class="avatar" src="photo.jpg" alt="Portrait of Nguyen Quoc Bao" width="200" height="200">
     <div>
       <h1>Nguyen Quoc Bao</h1>
       <div class="role">Supply Chain &amp; Data Analytics</div>
-      <p>I study Logistics and Supply Chain Management at the University of Transport Ho Chi Minh City (UTH). My interests are supply chain planning, procurement and the analytics behind them: demand forecasting, MRP/DRP replenishment, network design and Power BI reporting. Outside class I lead the organizing team of the Vietnam Supply Chain Challenge 2027.</p>
+      <p>I am a third-year Logistics and Supply Chain Management student at the University of Transport Ho Chi Minh City (UTH), combining supply chain analytics with cross-functional operational leadership. I am interested in supply planning, procurement and the analytics behind them: demand forecasting, MRP/DRP replenishment, network design and Power BI reporting. Outside class I co-lead the Vietnam Supply Chain Challenge 2027.</p>
       <div class="links">
         <a class="btn primary" href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -117,6 +117,9 @@
         <a class="btn" href="https://github.com/dongsun2305" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
           GitHub</a>
+        <a class="btn" href="https://www.facebook.com/nguyen.quoc.bao.441684" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
+          Facebook</a>
         <a class="btn" href="mailto:nqbao.vscc@gmail.com">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>
           Email</a>
@@ -134,13 +137,14 @@
         <div class="org">University of Transport Ho Chi Minh City (UTH) · Ho Chi Minh City, Vietnam</div>
         <ul>
           <li><b>GPA:</b> 3.71 / 4.00</li>
+          <li><b>Relevant coursework (4.00 / 4.00):</b> Inventory Management; Production and Operations Management</li>
           <li><b>Honors:</b> Five-Good Student Award (Institute Level), academic year 2024-2025; Academic Encouragement Scholarship, semester 1, 2024-2025</li>
         </ul>
       </li>
       <li>
         <div class="head"><h3>Certifications</h3></div>
         <ul>
-          <li>Power BI for Data Analytics in Supply Chain - VILAS (2026, Passed with Distinction)</li>
+          <li>Power BI for Data Analytics in Supply Chain - VILAS (11/2026, Passed with Distinction)</li>
           <li>Supply Chain Analyst - VILAS (06/2026)</li>
           <li>Google Data Analytics Professional Certificate - Google (03/2026)</li>
           <li>Microsoft Excel: BI with Power Query &amp; DAX - Maven Analytics (01/2026)</li>
@@ -159,19 +163,37 @@
         <div class="head"><h3>Co-Project Leader</h3><span class="date">Aug 2026 - Present</span></div>
         <div class="org">Vietnam Supply Chain Challenge 2027 · VILAS Supply Chain Club</div>
         <ul>
-          <li><b>Project leadership:</b> Lead end-to-end planning and execution of the competition, overseeing the Academy and HR &amp; Operations teams (15+ members) within a 30+ member organizing committee.</li>
-          <li><b>Workflow:</b> Built standardized tracking sheets, a resource-loading plan and a contestant management sheet, keeping 1,000+ registrants and 500 official contestants on plan.</li>
-          <li><b>Contestant acquisition:</b> Ran the sales strategy that secured 123 paid teams (53% registration-to-payment conversion), up from 119 in the previous edition.</li>
-          <li><b>Academic program:</b> Developed the strategy for two training phases, including Phase 1 on The Fresh Connection (feedback above 4.8/5.0), and set the direction for the competition's business case challenge.</li>
+          <li><b>Team leadership:</b> Lead 15+ members across Academy and HR &amp; Operations within a 30+ member organizing committee, aligning cross-functional priorities and coordinating industry experts, judges, corporate partners, mentors and advisors.</li>
+          <li><b>Workflow redesign:</b> Redesigned operational workflows across four departments with centralized management systems, Google Apps Script and AI-assisted automation, reducing manual processing time by an estimated 50%+.</li>
+          <li><b>Participant acquisition:</b> Restructured acquisition through clustered sales and consolidated follow-up shifts, securing 123 paid teams at a 53% conversion rate while managing workflows for 1,000+ registrants.</li>
+          <li><b>Planning:</b> Replanned competition milestones and training schedules around participant needs, stakeholder availability and resource constraints.</li>
+          <li><b>Academic program:</b> Directed academic strategies for Information Day, The Fresh Connection training and business case development, with academic feedback above 4.8/5.0.</li>
         </ul>
       </li>
       <li>
         <div class="head"><h3>Head of Human Resources &amp; Operations</h3><span class="date">May 2026 - Aug 2026</span></div>
-        <div class="org">Asia Supply Chain Career Events #29 and #30</div>
+        <div class="org">Asia Supply Chain Career Events #29 and #30 · VILAS Supply Chain Club</div>
         <ul>
-          <li><b>Resource planning:</b> Directed a 5-member team to build a resource map with project leaders and department heads, with zero staffing gaps across all event stages.</li>
-          <li><b>Process:</b> Wrote the department's operational plans and led Mailchimp training, setting up its first standardized email workflow for partner and attendee communications.</li>
-          <li><b>On-site execution:</b> Coordinated events for 200+ participants and resolved bottlenecks in real time to keep the program on schedule.</li>
+          <li><b>Resource planning:</b> Directed a five-member team and aligned staffing with two Project Leaders and two Department Heads through a centralized Resource Map, achieving zero staffing gaps.</li>
+          <li><b>Process:</b> Established the department's first standardized email workflow using Mailchimp, with internal training, strengthening communication consistency and operational readiness.</li>
+          <li><b>On-site execution:</b> Resolved on-site bottlenecks and coordinated resources across two events serving 200+ participants, maintaining 100% on-time schedule execution.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="head"><h3>Member of Human Resources &amp; Operations</h3><span class="date">Aug 2025 - Feb 2026</span></div>
+        <div class="org">Vietnam Supply Chain Challenge 2026 · VILAS Supply Chain Club</div>
+        <ul>
+          <li>Executed operational tasks across all competition stages with 5+ teammates under the Head of HR &amp; Operations, keeping planning on track.</li>
+          <li>Led the participant-sourcing outreach function, nearly doubling the number of registered contestant teams compared with the previous year.</li>
+          <li>Managed technical operations for sessions with 200+ attendees, covering presentation control, AV setup and real-time support.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="head"><h3>Member of Operations Department</h3><span class="date">May 2025 - Feb 2026</span></div>
+        <div class="org">Asia Supply Chain Career Events #27 and #28</div>
+        <ul>
+          <li>Supported event operations and logistics: logistics preparation, equipment and material setup, on-site coordination and monitoring the event run-down.</li>
+          <li>Recognized as <b>Best Performing Member</b> of the department.</li>
         </ul>
       </li>
     </ul>
@@ -183,7 +205,7 @@
     <h2>Projects</h2>
     <div class="cards">
       <article class="card feature">
-        <div class="tag">Power BI · Featured</div>
+        <div class="tag">Power BI · Featured · Nov 2026</div>
         <h3>Supply Chain Service Level Analytics - AtliQ Mart</h3>
         <div class="org">VILAS · Power BI for Data Analytics in Supply Chain</div>
         <img src="https://raw.githubusercontent.com/dongsun2305/atliq-mart-supply-chain-analytics/main/images/01_dashboard.png" alt="AtliQ Mart Power BI dashboard showing OTIF, On-Time, In-Full, LIFR and VOFR against targets" loading="lazy">
@@ -200,10 +222,11 @@
         <h3>Distribution Center Location Optimization</h3>
         <div class="org">VILAS · Supply Chain Analyst capstone (CRISP-DM)</div>
         <ul>
-          <li>Co-developed a 6-month demand forecast for a 52-customer FMCG network, choosing Simple Exponential Smoothing over Moving Average (RMSE 19,730 vs. 20,963).</li>
-          <li>Built a weighted Center-of-Gravity model in Excel Solver and a 6-criteria AHP framework (consistency index 3%), recommending a site within 0.86% of the optimal transport cost.</li>
+          <li>Co-developed a 6-month demand forecast for 52 FMCG customers across 19 provinces, selecting Simple Exponential Smoothing over Moving Average for a 5.88% lower RMSE.</li>
+          <li>Built a weighted Center-of-Gravity model (Excel Solver, GRG Nonlinear) using geocoding and great-circle distance to locate the lowest-cost distribution center.</li>
+          <li>Applied a 6-criteria AHP framework (consistency index 3%) to five candidate sites, recommending one within 0.86% of the optimal modeled transport cost, and proposed a 13-month, 3-phase deployment roadmap.</li>
         </ul>
-        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Excel Solver</span><span class="chip">AHP</span></div>
+        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Excel Solver</span><span class="chip">AHP</span><span class="chip">Network Design</span></div>
       </article>
       <article class="card">
         <div class="tag">Case Competition · 2026</div>
@@ -235,6 +258,7 @@
     <ul class="timeline">
       <li><div class="head"><h3>Second Runner-Up - LOGISTIHUB 2026: Distribution Decode</h3><span class="date">2026</span></div><div class="org">Among 150+ teams</div></li>
       <li><div class="head"><h3>Top 40 - LOGICHAIN 2025: The Revomotion</h3><span class="date">2025</span></div><div class="org">Among 500+ teams</div></li>
+      <li><div class="head"><h3>Best Performing Member - Operations Department</h3></div><div class="org">Asia Supply Chain Career Events #27 and #28</div></li>
       <li><div class="head"><h3>Five-Good Student Award (Institute Level)</h3><span class="date">2024-2025</span></div><div class="org">University of Transport Ho Chi Minh City</div></li>
       <li><div class="head"><h3>Academic Encouragement Scholarship</h3><span class="date">Semester 1, 2024-2025</span></div><div class="org">University of Transport Ho Chi Minh City</div></li>
     </ul>
@@ -245,7 +269,8 @@
   <div class="wrap">
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Analytics &amp; BI</dt><dd>Power BI, Power Query, DAX, Excel 365 (Power Pivot, Solver), SQL, Python</dd>
+      <dt>Analytics &amp; BI</dt><dd>Power BI, Power Query, DAX, Excel 365 (Pivot Tables, Power Pivot, Lookup Functions, Solver), SQL, Python</dd>
+      <dt>Tools</dt><dd>Google Sheets and Apps Script, Mailchimp, Canva</dd>
       <dt>Supply chain methods</dt><dd>Demand forecasting, MRP/DRP and MPS planning, network design (Center of Gravity, AHP), vehicle routing, OTIF and fill-rate analysis</dd>
       <dt>Project management</dt><dd>Workflow and tracking systems, resource planning, team leadership</dd>
       <dt>Languages</dt><dd>Vietnamese (native), English (professional working proficiency)</dd>
