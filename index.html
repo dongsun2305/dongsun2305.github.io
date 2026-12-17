@@ -4,246 +4,367 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyen Quoc Bao | Supply Chain & Data Analytics</title>
-<meta name="description" content="Nguyen Quoc Bao - Logistics and Supply Chain Management student at UTH, Ho Chi Minh City. Supply chain planning, data analytics and Power BI.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d9531e'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>QB</text></svg>">
+<meta name="description" content="Nguyen Quoc Bao - Logistics and Supply Chain Management student at UTH, Ho Chi Minh City. Supply planning, data analytics and Power BI.">
+<meta property="og:title" content="Nguyen Quoc Bao | Supply Chain & Data Analytics">
+<meta property="og:description" content="Supply chain student combining analytics (Power BI, DAX, Python) with cross-functional operational leadership.">
+<meta property="og:image" content="https://dongsun2305.github.io/photo.jpg">
+<meta name="theme-color" content="#1a0f0a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e8622a'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>QB</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root {
-    --ink: #1c1917; --muted: #57534e; --soft: #78716c; --line: #e7e5e4;
-    --bg: #ffffff; --bg-alt: #faf8f6; --accent: #d9531e; --accent-dark: #b8441a; --accent-soft: #fdf0ea;
+    --ink: #1c1410; --muted: #5c524c; --soft: #8a7f78; --line: #ece6e1;
+    --bg: #ffffff; --bg-alt: #fbf7f4; --dark: #1a0f0a; --dark-2: #2a1810;
+    --accent: #e8622a; --accent-2: #ff9a4d; --accent-dark: #c04a17; --accent-soft: #fff1e8;
+    --radius: 16px; --shadow: 0 1px 2px rgba(28,20,16,.04), 0 8px 24px rgba(28,20,16,.06);
+    --head: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 16px; }
-  a { color: var(--accent); text-decoration: none; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-dark); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--head); letter-spacing: -.02em; }
+  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  nav .brand { font-weight: 700; color: var(--ink); }
-  nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { color: var(--muted); font-size: 15px; font-weight: 500; }
-  nav ul a:hover { color: var(--accent); text-decoration: none; }
+  /* nav */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .25s, box-shadow .25s; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  nav .brand { font-family: var(--head); font-weight: 800; color: #fff; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+  nav .brand span { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); display: grid; place-items: center; font-size: 13px; color: #fff; }
+  nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: rgba(255,255,255,.75); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+  nav ul a:hover, nav ul a.active { color: #fff; background: rgba(255,255,255,.1); text-decoration: none; }
+  nav.scrolled { background: rgba(255,255,255,.9); backdrop-filter: saturate(160%) blur(12px); box-shadow: 0 1px 0 var(--line); }
+  nav.scrolled .brand { color: var(--ink); }
+  nav.scrolled ul a { color: var(--muted); }
+  nav.scrolled ul a:hover, nav.scrolled ul a.active { color: var(--accent-dark); background: var(--accent-soft); }
 
-  .hero { background: var(--bg-alt); padding: 72px 0; }
-  .hero .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; }
-  .avatar { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(185,68,26,.25); }
-  .hero h1 { font-size: 44px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.5px; }
-  .role { color: var(--accent); font-weight: 600; font-size: 18px; margin-bottom: 16px; }
-  .hero p { color: var(--muted); margin: 0 0 24px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; }
-  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.primary:hover { background: var(--accent-dark); color: #fff; }
-  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  /* hero */
+  .hero { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding: 140px 0 140px; }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(600px 400px at 85% 20%, rgba(232,98,42,.35), transparent 70%),
+      radial-gradient(500px 380px at 10% 90%, rgba(255,154,77,.18), transparent 70%); }
+  .hero::after { content: ""; position: absolute; inset: 0; opacity: .5;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px; mask-image: linear-gradient(to bottom, #000, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #ffd9c2; background: rgba(232,98,42,.14); border: 1px solid rgba(255,154,77,.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.2); }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 14px; font-weight: 800; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { font-size: 20px; font-weight: 500; color: #f3e6de; margin-bottom: 18px; }
+  .hero p { color: rgba(255,255,255,.72); margin: 0 0 30px; max-width: 600px; font-size: 16.5px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14.5px; transition: transform .15s, background .2s, border-color .2s, box-shadow .2s; }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; box-shadow: 0 8px 24px rgba(232,98,42,.35); }
+  .btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); }
+  .btn.ghost:hover { border-color: rgba(255,154,77,.6); background: rgba(255,255,255,.1); }
+  .photo { position: relative; justify-self: center; width: 280px; height: 280px; }
+  .photo::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; background: conic-gradient(from 200deg, var(--accent), var(--accent-2), transparent 60%, var(--accent)); filter: blur(1px); animation: spin 14s linear infinite; }
+  .photo img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 6px solid var(--dark); }
+  .photo .badge { position: absolute; right: -8px; bottom: 24px; background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); display: flex; align-items: center; gap: 8px; }
+  .photo .badge b { color: var(--accent-dark); font-family: var(--head); font-size: 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  section { padding: 64px 0; }
-  section:nth-of-type(even) { background: var(--bg-alt); }
-  h2 { font-size: 30px; margin: 0 0 32px; letter-spacing: -.3px; }
+  /* stats */
+  .stats { position: relative; z-index: 2; margin-top: -72px; }
+  .stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { background: #fff; border-radius: var(--radius); padding: 22px 22px 20px; box-shadow: 0 12px 40px rgba(28,20,16,.12); border: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--head); font-size: 30px; line-height: 1.1; font-weight: 800; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 
-  .timeline { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid var(--line); }
-  .timeline > li { position: relative; padding-bottom: 32px; }
-  .timeline > li:last-child { padding-bottom: 0; }
-  .timeline > li::before { content: ""; position: absolute; left: -31px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .head h3 { font-size: 18px; margin: 0; }
-  .date { color: var(--soft); font-size: 14px; white-space: nowrap; }
-  .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
-  .timeline ul { margin: 0; padding-left: 18px; color: var(--muted); }
-  .timeline ul li { margin-bottom: 6px; }
-  .timeline ul b { color: var(--ink); font-weight: 600; }
+  /* sections */
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg-alt); }
+  .sec-head { margin-bottom: 40px; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 0; font-weight: 800; }
 
-  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
-  .card.feature { grid-column: 1 / -1; }
-  .card .tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: var(--accent); margin-bottom: 6px; }
-  .card h3 { font-size: 19px; margin: 0 0 4px; }
-  .card .org { margin-bottom: 12px; }
-  .card p, .card ul { color: var(--muted); margin: 0 0 12px; }
-  .card ul { padding-left: 18px; }
-  .card img { width: 100%; border-radius: 8px; border: 1px solid var(--line); margin: 4px 0 16px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 500; }
-  .card .more { margin-top: 16px; font-weight: 600; }
+  /* experience timeline */
+  .timeline { position: relative; display: grid; gap: 20px; }
+  .timeline::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--line) 80%); }
+  .job { position: relative; padding-left: 60px; }
+  .job .dot { position: absolute; left: 0; top: 18px; width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; box-shadow: var(--shadow); }
+  .job .dot svg { width: 20px; height: 20px; fill: var(--accent); }
+  .job.current .dot { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border: 0; }
+  .job.current .dot svg { fill: #fff; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(28,20,16,.04), 0 16px 40px rgba(28,20,16,.1); border-color: #f3d9c9; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .head h3 { font-size: 19px; margin: 0; }
+  .date { font-size: 13px; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .org { color: var(--soft); font-size: 14.5px; margin: 4px 0 14px; font-weight: 500; }
+  .card ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+  .card ul li { position: relative; padding-left: 20px; margin-bottom: 8px; }
+  .card ul li:last-child { margin-bottom: 0; }
+  .card ul li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent-2); transform: rotate(45deg); }
+  .card ul b { color: var(--ink); font-weight: 600; }
 
-  .skills { display: grid; grid-template-columns: 180px 1fr; gap: 14px 24px; }
-  .skills dt { font-weight: 600; }
-  .skills dd { margin: 0; color: var(--muted); }
+  /* projects */
+  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; padding: 0; overflow: hidden; margin-bottom: 24px; }
+  .feature .shot { background: linear-gradient(160deg, var(--dark-2), var(--dark)); padding: 28px; display: flex; align-items: center; }
+  .feature .shot img { border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.08); }
+  .feature .body { padding: 30px 30px 28px; display: flex; flex-direction: column; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .feature h3 { font-size: 23px; margin: 0 0 4px; line-height: 1.25; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 18px; }
+  .kpi { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .kpi b { display: block; font-family: var(--head); font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .kpi span { font-size: 12px; color: var(--soft); }
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .projects .card { display: flex; flex-direction: column; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 16px; }
+  .icon svg { width: 22px; height: 22px; fill: var(--accent); }
+  .projects h3 { font-size: 18px; margin: 0 0 2px; line-height: 1.3; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+  .projects .chips { margin-top: auto; padding-top: 18px; }
+  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-weight: 600; color: var(--accent-dark); }
+  .more:hover { gap: 10px; text-decoration: none; }
+  .more { transition: gap .2s; }
 
-  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--soft); font-size: 14px; text-align: center; }
+  /* education */
+  .edu { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+  .gpa { display: flex; gap: 14px; margin: 6px 0 18px; flex-wrap: wrap; }
+  .gpa div { background: var(--accent-soft); border-radius: 12px; padding: 10px 16px; }
+  .gpa b { font-family: var(--head); font-size: 24px; color: var(--accent-dark); display: block; line-height: 1.2; }
+  .gpa span { font-size: 12.5px; color: var(--muted); }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .certs li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .certs li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .certs li::before { display: none; }
+  .certs svg { width: 20px; height: 20px; flex: none; fill: var(--accent); margin-top: 2px; }
+  .certs b { display: block; color: var(--ink); font-weight: 600; line-height: 1.4; }
+  .certs span { font-size: 13.5px; color: var(--soft); }
+  .card h3.small { font-size: 18px; margin: 0 0 14px; }
 
-  @media (max-width: 760px) {
+  /* awards */
+  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .award { display: flex; flex-direction: column; gap: 6px; }
+  .award .rank { font-family: var(--head); font-weight: 800; font-size: 15px; color: var(--accent-dark); }
+  .award h3 { font-size: 16.5px; margin: 0; line-height: 1.35; }
+  .award p { margin: 0; font-size: 14px; color: var(--soft); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skills h3 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .skills h3 svg { width: 20px; height: 20px; fill: var(--accent); }
+  .skills .chips { margin-top: 0; }
+  .skills .chip { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+
+  /* contact */
+  .contact { background: var(--dark); color: #fff; position: relative; overflow: hidden; text-align: center; }
+  .contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 300px at 50% 0%, rgba(232,98,42,.35), transparent 70%); }
+  .contact .wrap { position: relative; }
+  .contact h2 { color: #fff; margin-bottom: 12px; }
+  .contact p { color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto 28px; }
+  .contact .links { justify-content: center; }
+  footer { background: var(--dark); color: rgba(255,255,255,.45); font-size: 13.5px; text-align: center; padding: 0 0 32px; }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .photo::before { animation: none; }
+    .card, .btn { transition: none; }
+  }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .photo { order: -1; width: 180px; height: 180px; justify-self: start; }
+    .photo .badge { display: none; }
+    .stats .grid { grid-template-columns: repeat(2, 1fr); }
+    .feature, .edu, .skills { grid-template-columns: 1fr; }
+    .projects { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
     nav ul { display: none; }
-    .hero { padding: 48px 0; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 24px; text-align: left; }
-    .avatar { width: 140px; height: 140px; }
-    .hero h1 { font-size: 34px; }
-    .cards { grid-template-columns: 1fr; }
-    .skills { grid-template-columns: 1fr; gap: 4px; }
-    .skills dd { margin-bottom: 12px; }
+    .hero { padding: 104px 0 110px; }
+    section { padding: 64px 0; }
+    .stat b { font-size: 24px; }
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .job { padding-left: 0; }
+    .job .dot, .timeline::before { display: none; }
+    .card { padding: 20px; }
+    .feature .body { padding: 22px 20px; }
+    .feature .shot { padding: 16px; }
   }
 </style>
 </head>
 <body id="top">
 
-<nav>
+<nav id="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top">Nguyen Quoc Bao</a>
+    <a class="brand" href="#top"><span>QB</span>Nguyen Quoc Bao</a>
     <ul>
-      <li><a href="#education">Education</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#awards">Awards</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <img class="avatar" src="photo.jpg" alt="Portrait of Nguyen Quoc Bao" width="200" height="200">
     <div>
-      <h1>Nguyen Quoc Bao</h1>
-      <div class="role">Supply Chain &amp; Data Analytics</div>
-      <p>I am a third-year Logistics and Supply Chain Management student at the University of Transport Ho Chi Minh City (UTH), combining supply chain analytics with cross-functional operational leadership. I am interested in supply planning, procurement and the analytics behind them: demand forecasting, MRP/DRP replenishment, network design and Power BI reporting. Outside class I co-lead the Vietnam Supply Chain Challenge 2027.</p>
+      <div class="eyebrow"><i></i>Open to a 6-month internship from January 2027</div>
+      <h1>Nguyen <em>Quoc Bao</em></h1>
+      <div class="role">Supply Chain &amp; Data Analytics · Ho Chi Minh City</div>
+      <p>Third-year Logistics and Supply Chain Management student at the University of Transport Ho Chi Minh City (UTH), combining supply chain analytics with cross-functional operational leadership. I work on supply planning, demand forecasting, network design and Power BI reporting, and I co-lead the Vietnam Supply Chain Challenge 2027.</p>
       <div class="links">
         <a class="btn primary" href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          LinkedIn</a>
-        <a class="btn" href="https://github.com/dongsun2305" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
-          GitHub</a>
-        <a class="btn" href="https://www.facebook.com/nguyen.quoc.bao.441684" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>
-          Facebook</a>
-        <a class="btn" href="mailto:nqbao.vscc@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>
-          Email</a>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/dongsun2305" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+        <a class="btn ghost" href="https://www.facebook.com/nguyen.quoc.bao.441684" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Facebook</a>
+        <a class="btn ghost" href="mailto:nqbao.vscc@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>Email</a>
       </div>
+    </div>
+    <div class="photo">
+      <img src="photo.jpg" alt="Portrait of Nguyen Quoc Bao" width="280" height="280">
+      <div class="badge">GPA <b>3.71</b>/4.00</div>
     </div>
   </div>
 </header>
 
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <ul class="timeline">
-      <li>
-        <div class="head"><h3>Bachelor of Logistics and Supply Chain Management</h3><span class="date">2024 - Present (expected 2028)</span></div>
-        <div class="org">University of Transport Ho Chi Minh City (UTH) · Ho Chi Minh City, Vietnam</div>
-        <ul>
-          <li><b>GPA:</b> 3.71 / 4.00</li>
-          <li><b>Relevant coursework (4.00 / 4.00):</b> Inventory Management; Production and Operations Management</li>
-          <li><b>Honors:</b> Five-Good Student Award (Institute Level), academic year 2024-2025; Academic Encouragement Scholarship, semester 1, 2024-2025</li>
-        </ul>
-      </li>
-      <li>
-        <div class="head"><h3>Certifications</h3></div>
-        <ul>
-          <li>Power BI for Data Analytics in Supply Chain - VILAS (11/2026, Passed with Distinction)</li>
-          <li>Supply Chain Analyst - VILAS (06/2026)</li>
-          <li>Google Data Analytics Professional Certificate - Google (03/2026)</li>
-          <li>Microsoft Excel: BI with Power Query &amp; DAX - Maven Analytics (01/2026)</li>
-          <li>Power BI Desktop for Business Intelligence - Udemy (2026)</li>
-        </ul>
-      </li>
-    </ul>
+<div class="stats">
+  <div class="wrap grid">
+    <div class="stat reveal"><b>123</b><span>paid teams secured for VSCC 2027 (53% conversion)</span></div>
+    <div class="stat reveal"><b>1,000+</b><span>registrants managed across competition workflows</span></div>
+    <div class="stat reveal"><b>2nd</b><span>Runner-Up among 150+ teams, LOGISTIHUB 2026</span></div>
+    <div class="stat reveal"><b>31,729</b><span>orders analyzed in the AtliQ Mart Power BI project</span></div>
   </div>
-</section>
+</div>
 
 <section id="experience">
   <div class="wrap">
-    <h2>Leadership Experience</h2>
-    <ul class="timeline">
-      <li>
-        <div class="head"><h3>Co-Project Leader</h3><span class="date">Aug 2026 - Present</span></div>
-        <div class="org">Vietnam Supply Chain Challenge 2027 · VILAS Supply Chain Club</div>
-        <ul>
-          <li><b>Team leadership:</b> Lead 15+ members across Academy and HR &amp; Operations within a 30+ member organizing committee, aligning cross-functional priorities and coordinating industry experts, judges, corporate partners, mentors and advisors.</li>
-          <li><b>Workflow redesign:</b> Redesigned operational workflows across four departments with centralized management systems, Google Apps Script and AI-assisted automation, reducing manual processing time by an estimated 50%+.</li>
-          <li><b>Participant acquisition:</b> Restructured acquisition through clustered sales and consolidated follow-up shifts, securing 123 paid teams at a 53% conversion rate while managing workflows for 1,000+ registrants.</li>
-          <li><b>Planning:</b> Replanned competition milestones and training schedules around participant needs, stakeholder availability and resource constraints.</li>
-          <li><b>Academic program:</b> Directed academic strategies for Information Day, The Fresh Connection training and business case development, with academic feedback above 4.8/5.0.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="head"><h3>Head of Human Resources &amp; Operations</h3><span class="date">Jun 2026 - Aug 2026</span></div>
-        <div class="org">Asia Supply Chain Career Events #29 and #30 · VILAS Supply Chain Club</div>
-        <ul>
-          <li><b>Resource planning:</b> Directed a five-member team and aligned staffing with two Project Leaders and two Department Heads through a centralized Resource Map, achieving zero staffing gaps.</li>
-          <li><b>Process:</b> Established the department's first standardized email workflow using Mailchimp, with internal training, strengthening communication consistency and operational readiness.</li>
-          <li><b>On-site execution:</b> Resolved on-site bottlenecks and coordinated resources across two events serving 200+ participants, maintaining 100% on-time schedule execution.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="head"><h3>Member of Human Resources &amp; Operations</h3><span class="date">Aug 2025 - Mar 2026</span></div>
-        <div class="org">Vietnam Supply Chain Challenge 2026 · VILAS Supply Chain Club</div>
-        <ul>
-          <li>Executed operational tasks across all competition stages with 5+ teammates under the Head of HR &amp; Operations, keeping planning on track.</li>
-          <li>Led the participant-sourcing outreach function, nearly doubling the number of registered contestant teams compared with the previous year.</li>
-          <li>Managed technical operations for sessions with 200+ attendees, covering presentation control, AV setup and real-time support.</li>
-        </ul>
-      </li>
-      <li>
-        <div class="head"><h3>Member of Operations Department</h3><span class="date">May 2025 - Feb 2026</span></div>
-        <div class="org">Asia Supply Chain Career Events #27 and #28</div>
-        <ul>
-          <li>Supported event operations and logistics: logistics preparation, equipment and material setup, on-site coordination and monitoring the event run-down.</li>
-          <li>Recognized as <b>Best Performing Member</b> of the department.</li>
-        </ul>
-      </li>
-    </ul>
+    <div class="sec-head reveal"><div class="kicker">Experience</div><h2>Leadership &amp; operations</h2></div>
+    <div class="timeline">
+      <div class="job current reveal">
+        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5.2 4.73L18.18 21 12 17.27 5.82 21 7.2 14l-5.2-4.73 7.1-1.01z"/></svg></div>
+        <div class="card">
+          <div class="head"><h3>Co-Project Leader</h3><span class="date">Aug 2026 - Present</span></div>
+          <div class="org">Vietnam Supply Chain Challenge 2027 · VILAS Supply Chain Club</div>
+          <ul>
+            <li><b>Team leadership:</b> Lead 15+ members across Academy and HR &amp; Operations within a 30+ member organizing committee, aligning cross-functional priorities and coordinating industry experts, judges, corporate partners, mentors and advisors.</li>
+            <li><b>Workflow redesign:</b> Redesigned operational workflows across four departments with centralized management systems, Google Apps Script and AI-assisted automation, reducing manual processing time by an estimated 50%+.</li>
+            <li><b>Participant acquisition:</b> Restructured acquisition through clustered sales and consolidated follow-up shifts, securing 123 paid teams at a 53% conversion rate while managing workflows for 1,000+ registrants.</li>
+            <li><b>Planning:</b> Replanned competition milestones and training schedules around participant needs, stakeholder availability and resource constraints.</li>
+            <li><b>Academic program:</b> Directed academic strategies for Information Day, The Fresh Connection training and business case development, with academic feedback above 4.8/5.0.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h7v-2.5c0-.85.33-2.34 2.37-3.47A12.3 12.3 0 0 0 8 13zm8 0c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+        <div class="card">
+          <div class="head"><h3>Head of Human Resources &amp; Operations</h3><span class="date">Jun 2026 - Aug 2026</span></div>
+          <div class="org">Asia Supply Chain Career Events #29 and #30 · VILAS Supply Chain Club</div>
+          <ul>
+            <li><b>Resource planning:</b> Directed a five-member team and aligned staffing with two Project Leaders and two Department Heads through a centralized Resource Map, achieving zero staffing gaps.</li>
+            <li><b>Process:</b> Established the department's first standardized email workflow using Mailchimp, with internal training, strengthening communication consistency and operational readiness.</li>
+            <li><b>On-site execution:</b> Resolved on-site bottlenecks and coordinated resources across two events serving 200+ participants, maintaining 100% on-time schedule execution.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-4.18A3 3 0 0 0 12 1a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg></div>
+        <div class="card">
+          <div class="head"><h3>Member of Human Resources &amp; Operations</h3><span class="date">Aug 2025 - Mar 2026</span></div>
+          <div class="org">Vietnam Supply Chain Challenge 2026 · VILAS Supply Chain Club</div>
+          <ul>
+            <li>Executed operational tasks across all competition stages with 5+ teammates under the Head of HR &amp; Operations, keeping planning on track.</li>
+            <li>Led the participant-sourcing outreach function, nearly doubling the number of registered contestant teams compared with the previous year.</li>
+            <li>Managed technical operations for sessions with 200+ attendees, covering presentation control, AV setup and real-time support.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5zM6 18.5A1.5 1.5 0 1 1 7.5 17 1.5 1.5 0 0 1 6 18.5zm13.5-9 1.96 2.5H17V9.5zM18 18.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg></div>
+        <div class="card">
+          <div class="head"><h3>Member of Operations Department</h3><span class="date">May 2025 - Feb 2026</span></div>
+          <div class="org">Asia Supply Chain Career Events #27 and #28</div>
+          <ul>
+            <li>Supported event operations and logistics: logistics preparation, equipment and material setup, on-site coordination and monitoring the event run-down.</li>
+            <li>Recognized as <b>Best Performing Member</b> of the department.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="projects" class="alt">
   <div class="wrap">
-    <h2>Projects</h2>
-    <div class="cards">
-      <article class="card feature">
-        <div class="tag">Power BI · Featured · Nov 2026</div>
+    <div class="sec-head reveal"><div class="kicker">Projects</div><h2>Analytics &amp; case work</h2></div>
+
+    <article class="card feature reveal">
+      <div class="shot">
+        <img src="https://raw.githubusercontent.com/dongsun2305/atliq-mart-supply-chain-analytics/main/images/01_dashboard.png" alt="AtliQ Mart Power BI dashboard showing OTIF, On-Time, In-Full, LIFR and VOFR against targets" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="tag">Featured · Power BI · Nov 2026</div>
         <h3>Supply Chain Service Level Analytics - AtliQ Mart</h3>
         <div class="org">VILAS · Power BI for Data Analytics in Supply Chain</div>
-        <img src="https://raw.githubusercontent.com/dongsun2305/atliq-mart-supply-chain-analytics/main/images/01_dashboard.png" alt="AtliQ Mart Power BI dashboard showing OTIF, On-Time, In-Full, LIFR and VOFR against targets" loading="lazy">
+        <div class="kpis">
+          <div class="kpi"><b>29.0%</b><span>OTIF vs 65.9% target</span></div>
+          <div class="kpi"><b>83</b><span>DAX measures</span></div>
+          <div class="kpi"><b>7</b><span>report pages</span></div>
+        </div>
         <ul>
-          <li>Seven-page Power BI report (star schema, 83 DAX measures) analyzing 31,729 orders and 57,096 order lines for OTIF, line fill rate and volume fill rate.</li>
-          <li>Found a 36.9-pp OTIF gap (29.0% vs. a 65.9% target) and traced failures to a few late-heavy customers and short-heavy branches; on-time-but-short orders were the largest failure group (42%).</li>
-          <li>Built a What-if model showing that late and short orders must both improve by about 58% to reach target; validated headline KPIs against raw data in Python.</li>
+          <li>Star-schema Power BI model analyzing 31,729 orders and 57,096 order lines for OTIF, line fill rate and volume fill rate.</li>
+          <li>Traced the 36.9-pp OTIF gap to a few late-heavy customers and short-heavy branches; on-time-but-short orders were the largest failure group (42%).</li>
+          <li>What-if model: late and short orders must both improve by about 58% to reach target. Headline KPIs validated against raw data in Python.</li>
         </ul>
-        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Data Modeling</span><span class="chip">Python</span></div>
-        <a class="more" href="https://github.com/dongsun2305/atliq-mart-supply-chain-analytics" target="_blank" rel="noopener">View on GitHub →</a>
-      </article>
-      <article class="card">
-        <div class="tag">Network Design · Jun 2026</div>
+        <a class="more" href="https://github.com/dongsun2305/atliq-mart-supply-chain-analytics" target="_blank" rel="noopener">View project on GitHub <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <div class="projects">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg></div>
+        <div class="tag">Network design · Jun 2026</div>
         <h3>Distribution Center Location Optimization</h3>
         <div class="org">VILAS · Supply Chain Analyst capstone (CRISP-DM)</div>
         <ul>
-          <li>Co-developed a 6-month demand forecast for 52 FMCG customers across 19 provinces, selecting Simple Exponential Smoothing over Moving Average for a 5.88% lower RMSE.</li>
-          <li>Built a weighted Center-of-Gravity model (Excel Solver, GRG Nonlinear) using geocoding and great-circle distance to locate the lowest-cost distribution center.</li>
-          <li>Applied a 6-criteria AHP framework (consistency index 3%) to five candidate sites, recommending one within 0.86% of the optimal modeled transport cost, and proposed a 13-month, 3-phase deployment roadmap.</li>
+          <li>6-month demand forecast for 52 FMCG customers across 19 provinces; Simple Exponential Smoothing chosen for a 5.88% lower RMSE.</li>
+          <li>Weighted Center-of-Gravity model (Excel Solver, GRG Nonlinear) with geocoding and great-circle distance.</li>
+          <li>6-criteria AHP (consistency index 3%) across five sites: pick within 0.86% of optimal cost, plus a 13-month, 3-phase roadmap.</li>
         </ul>
-        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Excel Solver</span><span class="chip">AHP</span><span class="chip">Network Design</span></div>
+        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Excel Solver</span><span class="chip">AHP</span></div>
       </article>
-      <article class="card">
-        <div class="tag">Case Competition · 2026</div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a5 5 0 0 0 4.39 4.94A5 5 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5 5 0 0 0 3.61-2.96A5 5 0 0 0 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.82A3 3 0 0 1 5 8zm14 0a3 3 0 0 1-2 2.82V7h2z"/></svg></div>
+        <div class="tag">Case competition · 2026</div>
         <h3>LOGISTIHUB 2026: Distribution Decode</h3>
         <div class="org">Second Runner-Up among 150+ teams</div>
         <ul>
-          <li>Applied K-means clustering to choose facility locations and segment customer demand for a fertilizer company.</li>
-          <li>Built MRP/DRP ordering schedules and solved a CVRP-PD routing model (milk run and backhaul) for a retail company and an EV-battery company.</li>
+          <li>K-means clustering to choose facility locations and segment customer demand for a fertilizer company.</li>
+          <li>MRP/DRP ordering schedules and a CVRP-PD routing model (milk run and backhaul) for a retailer and an EV-battery company.</li>
         </ul>
-        <div class="chips"><span class="chip">K-means</span><span class="chip">MRP/DRP</span><span class="chip">Vehicle Routing</span></div>
+        <div class="chips"><span class="chip">K-means</span><span class="chip">MRP/DRP</span><span class="chip">Routing</span></div>
       </article>
-      <article class="card">
-        <div class="tag">Case Competition · 2025</div>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7.3 7.3 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96a7 7 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.3 7.3 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.6a3.6 3.6 0 1 1 3.6-3.6 3.6 3.6 0 0 1-3.6 3.6z"/></svg></div>
+        <div class="tag">Case competition · 2025</div>
         <h3>LOGICHAIN 2025: The Revomotion</h3>
         <div class="org">Top 40 among 500+ teams</div>
         <ul>
-          <li>Analyzed an end-to-end procurement and operations case for an automotive parts manufacturer.</li>
+          <li>End-to-end procurement and operations case for an automotive parts manufacturer.</li>
           <li>Applied MPS-MRP and proposed procurement cost optimization strategies.</li>
         </ul>
         <div class="chips"><span class="chip">Procurement</span><span class="chip">MPS-MRP</span></div>
@@ -252,35 +373,102 @@
   </div>
 </section>
 
-<section id="awards">
+<section id="education">
   <div class="wrap">
-    <h2>Honors &amp; Awards</h2>
-    <ul class="timeline">
-      <li><div class="head"><h3>Second Runner-Up - LOGISTIHUB 2026: Distribution Decode</h3><span class="date">2026</span></div><div class="org">Among 150+ teams</div></li>
-      <li><div class="head"><h3>Top 40 - LOGICHAIN 2025: The Revomotion</h3><span class="date">2025</span></div><div class="org">Among 500+ teams</div></li>
-      <li><div class="head"><h3>Best Performing Member - Operations Department</h3></div><div class="org">Asia Supply Chain Career Events #27 and #28</div></li>
-      <li><div class="head"><h3>Five-Good Student Award (Institute Level)</h3><span class="date">2024-2025</span></div><div class="org">University of Transport Ho Chi Minh City</div></li>
-      <li><div class="head"><h3>Academic Encouragement Scholarship</h3><span class="date">Semester 1, 2024-2025</span></div><div class="org">University of Transport Ho Chi Minh City</div></li>
-    </ul>
+    <div class="sec-head reveal"><div class="kicker">Education</div><h2>Learning &amp; certifications</h2></div>
+    <div class="edu">
+      <div class="card reveal">
+        <div class="head"><h3>Bachelor of Logistics and Supply Chain Management</h3><span class="date">2024 - 2028 (expected)</span></div>
+        <div class="org">University of Transport Ho Chi Minh City (UTH)</div>
+        <div class="gpa">
+          <div><b>3.71</b><span>GPA / 4.00</span></div>
+          <div><b>4.00</b><span>Inventory Mgmt; Production &amp; Operations Mgmt</span></div>
+        </div>
+        <ul>
+          <li><b>Five-Good Student Award</b> (Institute Level), academic year 2024-2025</li>
+          <li><b>Academic Encouragement Scholarship</b>, semester 1, 2024-2025</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3 class="small">Certifications</h3>
+        <ul class="certs">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Power BI for Data Analytics in Supply Chain</b><span>VILAS · 11/2026 · Passed with Distinction</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Supply Chain Analyst</b><span>VILAS · 06/2026</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Google Data Analytics Professional Certificate</b><span>Google · 03/2026</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Microsoft Excel: BI with Power Query &amp; DAX</b><span>Maven Analytics · 01/2026</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Power BI Desktop for Business Intelligence</b><span>Udemy · 2026</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="awards" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Recognition</div><h2>Honors &amp; awards</h2></div>
+    <div class="awards">
+      <div class="card award reveal"><div class="rank">Second Runner-Up</div><h3>LOGISTIHUB 2026: Distribution Decode</h3><p>Among 150+ teams · 2026</p></div>
+      <div class="card award reveal"><div class="rank">Top 40</div><h3>LOGICHAIN 2025: The Revomotion</h3><p>Among 500+ teams · 2025</p></div>
+      <div class="card award reveal"><div class="rank">Best Performing Member</div><h3>Operations Department</h3><p>Asia Supply Chain Career Events #27 and #28</p></div>
+      <div class="card award reveal"><div class="rank">Five-Good Student</div><h3>Institute Level Award</h3><p>UTH · Academic year 2024-2025</p></div>
+      <div class="card award reveal"><div class="rank">Scholarship</div><h3>Academic Encouragement Scholarship</h3><p>UTH · Semester 1, 2024-2025</p></div>
+    </div>
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Analytics &amp; BI</dt><dd>Power BI, Power Query, DAX, Excel 365 (Pivot Tables, Power Pivot, Lookup Functions, Solver), SQL, Python</dd>
-      <dt>Tools</dt><dd>Google Sheets and Apps Script, Mailchimp, Canva</dd>
-      <dt>Supply chain methods</dt><dd>Demand forecasting, MRP/DRP and MPS planning, network design (Center of Gravity, AHP), vehicle routing, OTIF and fill-rate analysis</dd>
-      <dt>Project management</dt><dd>Workflow and tracking systems, resource planning, team leadership</dd>
-      <dt>Languages</dt><dd>Vietnamese (native), English (professional working proficiency)</dd>
-    </dl>
+    <div class="sec-head reveal"><div class="kicker">Skills</div><h2>Toolkit</h2></div>
+    <div class="skills">
+      <div class="card reveal">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2v8H3zm4-6h2v14H7zm4 3h2v11h-2zm4-7h2v18h-2zm4 9h2v9h-2z"/></svg>Analytics &amp; BI</h3>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">DAX</span><span class="chip">Excel 365</span><span class="chip">Pivot Tables</span><span class="chip">Power Pivot</span><span class="chip">Lookup Functions</span><span class="chip">Solver</span><span class="chip">SQL</span><span class="chip">Python</span></div>
+      </div>
+      <div class="card reveal">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5zM6 18.5A1.5 1.5 0 1 1 7.5 17 1.5 1.5 0 0 1 6 18.5zm13.5-9 1.96 2.5H17V9.5zM18 18.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg>Supply chain methods</h3>
+        <div class="chips"><span class="chip">Demand forecasting</span><span class="chip">MRP / DRP</span><span class="chip">MPS</span><span class="chip">Center of Gravity</span><span class="chip">AHP</span><span class="chip">Vehicle routing</span><span class="chip">OTIF &amp; fill rate</span></div>
+      </div>
+      <div class="card reveal">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></svg>Project &amp; operations</h3>
+        <div class="chips"><span class="chip">Project planning</span><span class="chip">Resource planning</span><span class="chip">Workflow design</span><span class="chip">Team leadership</span><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">Mailchimp</span><span class="chip">Canva</span></div>
+      </div>
+      <div class="card reveal">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8 8 0 0 1 18.93 8zM12 4.04A14.1 14.1 0 0 1 13.91 8h-3.82A14.1 14.1 0 0 1 12 4.04zM4.26 14a7.82 7.82 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8 8 0 0 1 5.07 16zM8.02 8H5.07a8 8 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56A15.65 15.65 0 0 0 15.97 16h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.82 7.82 0 0 1 0 4z"/></svg>Languages</h3>
+        <div class="chips"><span class="chip">Vietnamese · Native</span><span class="chip">English · Professional working proficiency</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">Nguyen Quoc Bao · Ho Chi Minh City, Vietnam · <a href="mailto:nqbao.vscc@gmail.com">nqbao.vscc@gmail.com</a></div>
-</footer>
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <div class="kicker">Contact</div>
+    <h2>Let's connect</h2>
+    <p>Interested in supply planning, procurement or supply chain analytics roles. The fastest way to reach me is LinkedIn or email.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="mailto:nqbao.vscc@gmail.com">nqbao.vscc@gmail.com</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Nguyen Quoc Bao · Ho Chi Minh City, Vietnam</footer>
 
+<script>
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('nav ul a')];
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) links.forEach(a => a.classList.toggle("active", a.hash === "#contact"));
+  };
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+</script>
 </body>
 </html>
