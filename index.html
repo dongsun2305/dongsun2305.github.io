@@ -145,14 +145,13 @@
   .pick [aria-pressed="true"], .pick [aria-pressed="true"]:hover { background: var(--soil); border-color: var(--soil); color: #fff; }
   .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .certs li { display: flex; flex-direction: column; padding: 0.625rem 0.625rem 0; } .certs li[hidden] { display: none; } .certs li:hover, .a:hover { translate: 0 -0.3125rem !important; }
-  .certs .pic { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 4/3; min-height: 0; flex: none; padding: 0.625rem; border-radius: var(--r2); background: var(--sand); margin-bottom: 0.875rem; } .certs .pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 0.5rem; box-shadow: 0 2px 0.5rem rgba(60, 35, 15, .16); }
-  .a img { width: 100%; aspect-ratio: 8/5; object-fit: cover; object-position: top; border-radius: var(--r2); background: #f6f3ef; margin-bottom: 0.875rem; }
+  .pic { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 4/3; min-height: 0; flex: none; padding: 0.625rem; border-radius: var(--r2); background: var(--sand); margin-bottom: 0.875rem; } .pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 0.5rem; box-shadow: 0 2px 0.5rem rgba(60, 35, 15, .16); }
   .certs .who { display: flex; gap: 0.75rem; padding: 0 0.625rem; } .certs .who > div { min-width: 0; } .certs .by { flex: none; width: 2.75rem; height: 2.75rem; aspect-ratio: 1; object-fit: contain; margin: 2px 0 0; border-radius: 0.6875rem; background: #fff; box-shadow: 0 0 0 1px var(--line); } .certs li > p { padding: 0 0.625rem; } .certs h3 { font-size: 1.03125rem; letter-spacing: 0; }
   .certs p { font-size: 0.90625rem; line-height: 1.6; margin-top: 3px; } .certs li > p:last-child { margin-top: auto; padding-top: 0.75rem; padding-bottom: 1.125rem; display: flex; justify-content: space-between; }
   .more { margin-top: 1.75rem; border: 1px solid var(--clay); border-radius: 0.75rem; background: #fff; padding: 0.6875rem 1.375rem; font-size: 0.9375rem; font-weight: 500; color: var(--clay); transition: background .2s, color .2s; } .more:hover { background: var(--clay); color: #fff; }
 
-  .aw { display: grid; grid-template-columns: minmax(0, 1fr) calc((100% - 2px) / 3); gap: 1.625rem; }
-  .a { padding: 0.75rem; } .a img { aspect-ratio: 1400/990; } .a:nth-child(even) img { aspect-ratio: 990/1400; } .a > div { padding: 0.25rem 0.875rem 1rem; } .a h3 { font-size: 1.1875rem; } .a .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; } .a .org { margin-bottom: 0.375rem; }
+  .aw { display: grid; grid-template-columns: 1fr 1fr; gap: 1.625rem; }
+  .a { padding: 0.75rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1rem; } .a .pic { flex: 1 1 11.25rem; aspect-ratio: 6/5; margin: 0; } .a > div { flex: 2 1 11.25rem; min-width: 0; padding: 0.375rem 0.5rem 0.5rem 0.25rem; } .a h3 { font-size: 1.1875rem; } .a .top { display: grid; gap: 2px; } .a .org { margin-bottom: 0.375rem; }
 
   .sk { background: var(--sand); border-radius: var(--r); padding: 0.5rem 1.875rem; }
   .sk > div { display: grid; grid-template-columns: 9.375rem minmax(0, 1fr); align-items: baseline; padding: 1.25rem 0; } .sk > div + div { border-top: 1px solid var(--rule); } .sk dt { font-size: 1.0625rem; } .sk dd { display: flex; flex-wrap: wrap; gap: 0.625rem; } .sk dd > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.5625rem; padding: 0.5rem 0.9375rem; border-radius: 0.8125rem; background: #fff; box-shadow: 0 1px 2px rgba(60, 35, 15, .12); color: var(--ink); font-size: 0.9375rem; transition: translate .2s, box-shadow .2s; } .sk dd > span:hover { translate: 0 -2px; box-shadow: 0 0.375rem 1rem rgba(60, 35, 15, .16); } .sk svg { width: 1.1875rem; height: 1.1875rem; } .sk small { font-size: 0.84375rem; color: var(--body); }
@@ -366,16 +365,16 @@
 </div></div></section>
 
 <section id="awards"><div class="wrap"><h2 class="rv"><span lang="en">Awards</span><span lang="vi">Giải thưởng</span></h2><div class="aw">
-  <article class="a card rv"><a href="img/certs/logistihub-full.webp" target="_blank" rel="noopener"><img src="img/certs/logistihub-full.webp" width="1400" height="990" loading="lazy" alt="LOGISTIHUB 2026 certificate"></a><div>
+  <article class="a card rv"><a class="pic" href="img/certs/logistihub-full.webp" target="_blank" rel="noopener"><img src="img/certs/logistihub-full.webp" width="1400" height="990" loading="lazy" alt="LOGISTIHUB 2026 certificate"></a><div>
     <div class="top"><h3><span lang="en">Second Runner-Up of 150+ teams</span><span lang="vi">Second Runner-Up, hơn 150 đội</span></h3><time>06/2026</time></div><p class="org">LOGISTIHUB 2026: Distribution Decode</p>
-    <p><span lang="en">Warehouse location with K-means, MRP and DRP schedules, and vehicle routing with pickup and delivery.</span><span lang="vi">Chọn vị trí kho bằng <span class="n">K-means</span>, lập lịch MRP và DRP, định tuyến xe giao và nhận hàng.</span></p></div></article>
-  <article class="a card rv"><a href="img/certs/schallenge-full.webp" target="_blank" rel="noopener"><img src="img/certs/schallenge-full.webp" width="990" height="1400" loading="lazy" alt="SCHALLENGE 2025 certificate"></a><div>
+    <p><span lang="en">Warehouse location with <span class="n">K-means</span>, MRP and DRP schedules, and vehicle routing with pickup and delivery.</span><span lang="vi">Chọn vị trí kho bằng <span class="n">K-means</span>, lập lịch MRP và DRP, định tuyến xe giao và nhận hàng.</span></p></div></article>
+  <article class="a card rv"><a class="pic" href="img/certs/schallenge-full.webp" target="_blank" rel="noopener"><img src="img/certs/schallenge-full.webp" width="990" height="1400" loading="lazy" alt="SCHALLENGE 2025 certificate"></a><div>
     <div class="top"><h3>Top 30</h3><time>11/2025</time></div><p class="org">SCHALLENGE 2025: Emerald Circulation</p>
     <p><span lang="en">Cross-border strategy contest by the University of Economics and Law.</span><span lang="vi">Cuộc thi chiến lược xuyên biên giới của Trường Đại học Kinh tế - Luật.</span></p></div></article>
-  <article class="a card rv"><a href="img/certs/logichain-full.webp" target="_blank" rel="noopener"><img src="img/certs/logichain-full.webp" width="1400" height="990" loading="lazy" alt="LOGICHAIN 2025 certificate"></a><div>
+  <article class="a card rv"><a class="pic" href="img/certs/logichain-full.webp" target="_blank" rel="noopener"><img src="img/certs/logichain-full.webp" width="1400" height="990" loading="lazy" alt="LOGICHAIN 2025 certificate"></a><div>
     <div class="top"><h3><span lang="en">Top 40 of 500+ teams</span><span lang="vi">Top 40, hơn 500 đội</span></h3><time>2025</time></div><p class="org">LOGICHAIN 2025: The Revomotion</p>
     <p><span lang="en">MPS, MRP and production cost for an automotive parts manufacturer.</span><span lang="vi">MPS, MRP và chi phí sản xuất cho một nhà sản xuất phụ tùng ô tô.</span></p></div></article>
-  <article class="a card rv"><a href="img/certs/bpm-full.webp" target="_blank" rel="noopener"><img src="img/certs/bpm-full.webp" width="990" height="1400" loading="lazy" alt="Best Performing Member certificate"></a><div>
+  <article class="a card rv"><a class="pic" href="img/certs/bpm-full.webp" target="_blank" rel="noopener"><img src="img/certs/bpm-full.webp" width="990" height="1400" loading="lazy" alt="Best Performing Member certificate"></a><div>
     <div class="top"><h3>Best Performing Member</h3><time>2025 - 2026</time></div><p class="org">VILAS Supply Chain Club</p>
     <p><span lang="en">For contributions to the VSCC 2025-2026 term.</span><span lang="vi">Ghi nhận đóng góp trong nhiệm kỳ VSCC 2025-2026.</span></p></div></article>
 </div></div></section>
