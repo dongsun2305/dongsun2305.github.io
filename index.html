@@ -106,7 +106,7 @@
   .list { display: grid; gap: 1.625rem; }
   .row { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); column-gap: 2rem; padding: 2rem 2.25rem 2.125rem 2rem; }
   .logo { width: 7.25rem; height: 7.25rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 0.5rem 1.375rem rgba(60, 35, 15, .16); transition: scale .35s; } .row:hover .logo { scale: 1.05; }
-  .pics { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; } .pics a { color: var(--body); font-size: 0.84375rem; text-decoration: none; } .pics img { height: 11.5rem; width: auto; margin-bottom: 0.4375rem; border-radius: var(--r2); box-shadow: 0 0 0 1px var(--line); transition: translate .25s, box-shadow .25s; } .pics a:hover { color: var(--clay); } .pics a:hover img { translate: 0 -0.25rem; box-shadow: 0 0.625rem 1.5rem rgba(60, 35, 15, .24); }
+  .pics { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; } .pics a { color: var(--body); font-size: 0.84375rem; text-decoration: none; } .pics img { height: 11.5rem; width: auto; margin-bottom: 0.4375rem; border-radius: var(--r2); box-shadow: 0 0 0 1px var(--line); transition: translate .25s, box-shadow .25s; }  .pics.sm { pointer-events: none; } .pics.sm img { height: 7.375rem; } .pics a:hover { color: var(--clay); } .pics a:hover img { translate: 0 -0.25rem; box-shadow: 0 0.625rem 1.5rem rgba(60, 35, 15, .24); }
   time b { font-weight: inherit; color: inherit; }
   /* Timeline: dates left of the line, one stop per role */
   .tl { position: relative; --rail: 7.875rem; --at: 6.25rem; padding-left: var(--rail); }
@@ -294,7 +294,8 @@
     <ul class="pts">
       <li><span lang="en">Prepared event logistics and set up equipment and materials.</span><span lang="vi">Chuẩn bị hậu cần, lắp đặt thiết bị và vật dụng cho sự kiện.</span></li>
       <li><span lang="en">Coordinated on site and tracked the run-down throughout the program.</span><span lang="vi">Điều phối tại chỗ và theo dõi run-down xuyên suốt chương trình.</span></li>
-    </ul></div></article>
+    </ul>
+    <div class="pics sm"><a><img src="img/vscc/org-ascc27.webp" width="412" height="232" loading="lazy" alt=""><span><span lang="en">Organizing committee, ASCC #27 and #28</span><span lang="vi">Sơ đồ Ban Tổ chức ASCC #27, #28</span></span></a></div></div></article>
   <article class="row card rv"><img class="logo" src="img/logos/vilas-club.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3><span lang="en">Member, Operations Department</span><span lang="vi">Thành viên ban Operations</span></h3><time><b>05/2025</b> <span>- 02/2026</span></time></div><p class="org"><span lang="en">VILAS Supply Chain Club, 2025 - 2026 term</span><span lang="vi">VILAS Supply Chain Club, nhiệm kỳ 2025 - 2026</span></p>
     <ul class="pts">
       <li><span lang="en">Supported ASCC #27 and #28 from preparation to the end of the program.</span><span lang="vi">Hỗ trợ ASCC #27 và #28 từ khâu chuẩn bị đến khi kết thúc chương trình.</span></li>
