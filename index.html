@@ -25,9 +25,9 @@
 </script>
 <style>
   /* Earth palette: soil brown, fired clay, ochre, sand */
-  :root { color-scheme: light; --soil: #2f1c12; --soil2: #452a1b; --clay: #b6431a; --ochre: #e0a12b; --sand: #fbf3e6; --line: #ecdfcc; --ink: #2a1a11; --body: #57463a; --side: 17rem; --w: max(67.5rem, min(90%, 92rem)); --rule: #e6d6bf; --r: 1.375rem; --r2: 0.8125rem; }
+  :root { color-scheme: light; --soil: #2f1c12; --soil2: #452a1b; --clay: #b6431a; --ochre: #e0a12b; --sand: #fbf3e6; --line: #ecdfcc; --ink: #2a1a11; --body: #57463a; --side: 17rem; --w: max(67.5rem, min(90%, 96rem)); --rule: #e6d6bf; --r: 1.375rem; --r2: 0.8125rem; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; font-size: max(100%, min(100% + (100vw - 1440px) * .005, 2vh)); }
+  html { scroll-behavior: smooth; font-size: max(100%, min(max(100% + (100vw - 1440px) * .0023, .72vw), 2vh)); }
   html[lang="en"] [lang="vi"], html[lang="vi"] [lang="en"] { display: none; }
   body { margin: 0; font: 400 1rem/1.68 Lexend, system-ui, sans-serif; color: var(--body); background: #fff; }
   h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
@@ -96,7 +96,7 @@
   .pts li { position: relative; padding-left: 1.1875rem; }
   .pts li::before { content: ""; position: absolute; left: 2px; top: .64em; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--clay); }
 
-  .about { display: grid; grid-template-columns: minmax(0, 1fr) clamp(19.375rem, 34%, 31.25rem); gap: 3.5rem; align-items: start; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) clamp(19.375rem, 34%, 33.75rem); gap: 3.5rem; align-items: start; }
   .prose { font-size: 1.0625rem; } .prose p + p { margin-top: 0.875rem; }
   .facts { background: var(--sand); border-radius: var(--r); padding: 0.625rem 1.625rem; }
   .facts div { padding: 0.875rem 0; } .facts div + div { border-top: 1px solid var(--rule); }
