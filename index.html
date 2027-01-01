@@ -76,7 +76,7 @@
 
   /* Every frame is rounded: --r outside, --r2 for what sits inside it */
   .high { position: relative; z-index: 2; margin-top: -3.625rem; }
-  .high ul { max-width: calc(min(var(--w), 100%) - 2 * var(--pad)); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--soil); border-radius: var(--r); overflow: hidden; box-shadow: 0 1.125rem 2.5rem rgba(47, 28, 18, .28); }
+  .high ul { max-width: calc(min(var(--w), 100%) - 2 * var(--pad)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--soil); border-radius: var(--r); overflow: hidden; box-shadow: 0 1.125rem 2.5rem rgba(47, 28, 18, .28); }
   .high li + li { border-left: 1px solid #553726; }
   .high a { display: block; height: 100%; padding: 1.625rem 1.125rem 1.75rem 1.625rem; text-decoration: none; color: #e8d9c8; font-size: 0.90625rem; line-height: 1.5; transition: background .25s; } .high a:hover { background: var(--clay); color: #fff; }
   .high span.t { display: block; font-size: 0.9375rem; }
@@ -184,7 +184,7 @@
     .hero .wrap { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 1.375rem; padding-top: 6.5rem; padding-bottom: 5.125rem; } .face { order: -1; width: 9.25rem; height: 9.25rem; box-shadow: 0 0 0 0.5rem rgba(224, 161, 43, .22); } .hero h1 { font-size: 2.25rem; } .hero .role { font-size: 1.0625rem; margin-top: 0.625rem; } .hero .say { font-size: 1rem; margin-top: 0.75rem; } .acts { margin-top: 1.375rem; }
     .hero::after { background: linear-gradient(transparent 7.5rem, rgba(var(--dark), .8) 16.875rem, rgb(var(--dark)) 21rem); }
     #cover { height: 21.25rem; }
-    .high { margin-top: -2.75rem; } .freeze { bottom: auto; top: 5rem; } .high ul { grid-template-columns: 1fr 1fr; } .high a { padding: 1.125rem 0.625rem 1.25rem 1.125rem; font-size: max(12px, 0.84375rem); } .high b { font-size: 2.125rem; } .high li:nth-child(3) { border-left: 0; } .high li:nth-child(n+3) { border-top: 1px solid #553726; }
+    .high { margin-top: -2.75rem; } .freeze { bottom: auto; top: 5rem; } .high ul { grid-template-columns: 1fr 1fr; } .high a { padding: 1.125rem 0.625rem 1.25rem 1.125rem; font-size: max(12px, 0.84375rem); } .high b { font-size: 2.125rem; } .high li:first-child { grid-column: 1 / -1; } .high li:nth-child(2) { border-left: 0; } .high li:nth-child(n+2) { border-top: 1px solid #553726; }
     section .wrap { padding-top: 3.375rem; padding-bottom: 3.375rem; } h2 { font-size: 1.75rem; margin-bottom: 1.25rem; } h3 { font-size: 1.1875rem; }
     .about { grid-template-columns: minmax(0, 1fr); } .about { gap: 1.625rem; } .prose { font-size: 1rem; } .list { gap: 1.25rem; }
     .tl { --rail: 1.875rem; --at: 0.5625rem; } .tl .row::before { top: 2.75rem; }
@@ -232,7 +232,6 @@
 
 <div class="high"><ul>
   <li><a href="#education"><span class="t">GPA</span><b><i style="font-style:normal" data-n="3.71">3.71</i> <small>/ 4.00</small></b><span lang="en">4.00 in Inventory and Operations Management</span><span lang="vi">4.00 môn Tồn kho và Vận hành sản xuất</span></a></li>
-  <li><a href="#experience"><span class="t">Leadership</span><b><i style="font-style:normal" data-n="123">123</i> <small><span lang="en">teams</span><span lang="vi">đội</span></small></b><span lang="en">with paid entry to VSCC 2027, which I co-lead</span><span lang="vi">đã đóng phí dự thi VSCC 2027, vai trò Co-Project Leader</span></a></li>
   <li><a href="#awards"><span class="t"><span lang="en">Awards</span><span lang="vi">Giải thưởng</span></span><b>Top <i style="font-style:normal" data-n="3">3</i></b><span lang="en">of 150+ teams at LOGISTIHUB 2026</span><span lang="vi">trong hơn 150 đội, LOGISTIHUB 2026</span></a></li>
   <li><a href="#certificates"><span class="t"><span lang="en">Certificates</span><span lang="vi">Chứng chỉ</span></span><b><i style="font-style:normal" data-n="15">15</i></b>Google, VILAS, Six Sigma, Microsoft</a></li>
 </ul></div>
