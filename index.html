@@ -3,472 +3,462 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nguyen Quoc Bao | Supply Chain & Data Analytics</title>
-<meta name="description" content="Nguyen Quoc Bao - Logistics and Supply Chain Management student at UTH, Ho Chi Minh City. Supply planning, data analytics and Power BI.">
-<meta property="og:title" content="Nguyen Quoc Bao | Supply Chain & Data Analytics">
-<meta property="og:description" content="Supply chain student combining analytics (Power BI, DAX, Python) with cross-functional operational leadership.">
-<meta property="og:image" content="https://dongsun2305.github.io/photo.jpg">
-<meta name="theme-color" content="#1a0f0a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e8622a'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>QB</text></svg>">
+<title>Nguyen Quoc Bao | Supply Chain</title>
+<meta name="description" content="Nguyen Quoc Bao, Logistics and Supply Chain Management student at UTH and Co-Project Leader of Vietnam Supply Chain Challenge 2027.">
+<link rel="canonical" href="https://dongsun2305.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dongsun2305.github.io/">
+<meta property="og:title" content="Nguyen Quoc Bao | Supply Chain">
+<meta property="og:description" content="Logistics and Supply Chain Management student at UTH. Co-Project Leader of Vietnam Supply Chain Challenge 2027.">
+<meta property="og:image" content="https://dongsun2305.github.io/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%232f1c12'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='27' text-anchor='middle' fill='%23e0a12b'>QB</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Runs before paint so a Vietnamese visitor never sees the English text flash.
+  (() => {
+    document.documentElement.classList.add('js');
+    if (new URLSearchParams(location.search).get('lang') === 'vi') document.documentElement.lang = 'vi';
+  })();
+</script>
 <style>
-  :root {
-    --ink: #1c1410; --muted: #5c524c; --soft: #8a7f78; --line: #ece6e1;
-    --bg: #ffffff; --bg-alt: #fbf7f4; --dark: #1a0f0a; --dark-2: #2a1810;
-    --accent: #e8622a; --accent-2: #ff9a4d; --accent-dark: #c04a17; --accent-soft: #fff1e8;
-    --radius: 16px; --shadow: 0 1px 2px rgba(28,20,16,.04), 0 8px 24px rgba(28,20,16,.06);
-    --head: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
-  }
+  /* Earth palette: soil brown, fired clay, ochre, sand */
+  :root { color-scheme: light; --soil: #2f1c12; --soil2: #452a1b; --clay: #b6431a; --ochre: #e0a12b; --sand: #fbf3e6; --line: #ecdfcc; --ink: #2a1a11; --body: #57463a; --side: 272px; --rule: #e6d6bf; --r: 22px; --r2: 13px; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent-dark); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { font-family: var(--head); letter-spacing: -.02em; }
-  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+  html { scroll-behavior: smooth; }
+  html[lang="en"] [lang="vi"], html[lang="vi"] [lang="en"] { display: none; }
+  body { margin: 0; font: 400 16px/1.68 Lexend, system-ui, sans-serif; color: var(--body); background: #fff; }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+  h1, h2, h3, b, dt { color: var(--ink); font-weight: 600; }
+  ul { list-style: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--clay); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .n { white-space: nowrap; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 8px 12px; }
 
-  /* nav */
-  nav { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .25s, box-shadow .25s; }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  nav .brand { font-family: var(--head); font-weight: 800; color: #fff; font-size: 17px; display: flex; align-items: center; gap: 10px; }
-  nav .brand span { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); display: grid; place-items: center; font-size: 13px; color: #fff; }
-  nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { color: rgba(255,255,255,.75); font-size: 14px; font-weight: 500; padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
-  nav ul a:hover, nav ul a.active { color: #fff; background: rgba(255,255,255,.1); text-decoration: none; }
-  nav.scrolled { background: rgba(255,255,255,.9); backdrop-filter: saturate(160%) blur(12px); box-shadow: 0 1px 0 var(--line); }
-  nav.scrolled .brand { color: var(--ink); }
-  nav.scrolled ul a { color: var(--muted); }
-  nav.scrolled ul a:hover, nav.scrolled ul a.active { color: var(--accent-dark); background: var(--accent-soft); }
+  .side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--soil); color: #e8d9c8; display: flex; flex-direction: column; padding: 30px 22px 24px; overflow-y: auto; z-index: 5; }
+  .me { text-align: center; text-decoration: none; color: inherit; font-size: 14px; line-height: 1.55; }
+  .me img { width: 148px; height: 148px; border-radius: 50%; border: 3px solid var(--ochre); margin: 0 auto 14px; }
+  .me b { display: block; color: #fff; font-size: 19px; line-height: 1.4; }
+  .side nav { margin: 22px 0; display: grid; gap: 2px; }
+  .side nav a { color: inherit; text-decoration: none; padding: 9px 16px; border-radius: 12px; font-size: 15px; transition: background .2s, color .2s, padding .2s; }
+  .side nav a:hover { background: var(--soil2); padding-left: 20px; }
+  .side nav a.on { background: var(--clay); color: #fff; }
+  .foot { margin-top: auto; display: grid; gap: 14px; justify-items: center; }
+  .lang { display: flex; border: 1px solid #6b4a37; border-radius: 12px; padding: 2px; }
+  .lang button { border: 0; background: none; padding: 4px 13px; font-size: 13.5px; border-radius: 9px; }
+  .lang [aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 500; }
+  .cv { width: 100%; text-align: center; border: 1px solid #6b4a37; border-radius: 12px; padding: 9px; color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; } .cv:hover { background: var(--soil2); }
+  .soc { display: flex; gap: 22px; } .soc a { color: inherit; font-size: 0; } .soc a:hover { color: var(--ochre); } .soc svg { width: 20px; height: 20px; fill: currentColor; }
+  .menu { display: none; border: 1px solid #6b4a37; border-radius: 12px; background: none; padding: 7px 13px; font-size: 14px; }
 
-  /* hero */
-  .hero { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding: 140px 0 140px; }
-  .hero::before { content: ""; position: absolute; inset: 0; background:
-      radial-gradient(600px 400px at 85% 20%, rgba(232,98,42,.35), transparent 70%),
-      radial-gradient(500px 380px at 10% 90%, rgba(255,154,77,.18), transparent 70%); }
-  .hero::after { content: ""; position: absolute; inset: 0; opacity: .5;
-      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-      background-size: 48px 48px; mask-image: linear-gradient(to bottom, #000, transparent 85%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); }
-  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #ffd9c2; background: rgba(232,98,42,.14); border: 1px solid rgba(255,154,77,.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
-  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.2); }
-  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 14px; font-weight: 800; }
-  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .role { font-size: 20px; font-weight: 500; color: #f3e6de; margin-bottom: 18px; }
-  .hero p { color: rgba(255,255,255,.72); margin: 0 0 30px; max-width: 600px; font-size: 16.5px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14.5px; transition: transform .15s, background .2s, border-color .2s, box-shadow .2s; }
-  .btn:hover { text-decoration: none; transform: translateY(-2px); }
-  .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; box-shadow: 0 8px 24px rgba(232,98,42,.35); }
-  .btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05); }
-  .btn.ghost:hover { border-color: rgba(255,154,77,.6); background: rgba(255,255,255,.1); }
-  .photo { position: relative; justify-self: center; width: 280px; height: 280px; }
-  .photo::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; background: conic-gradient(from 200deg, var(--accent), var(--accent-2), transparent 60%, var(--accent)); filter: blur(1px); animation: spin 14s linear infinite; }
-  .photo img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 6px solid var(--dark); }
-  .photo .badge { position: absolute; right: -8px; bottom: 24px; background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); display: flex; align-items: center; gap: 8px; }
-  .photo .badge b { color: var(--accent-dark); font-family: var(--head); font-size: 16px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  main, footer { margin-left: var(--side); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
 
-  /* stats */
-  .stats { position: relative; z-index: 2; margin-top: -72px; }
-  .stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .stat { background: #fff; border-radius: var(--radius); padding: 22px 22px 20px; box-shadow: 0 12px 40px rgba(28,20,16,.12); border: 1px solid var(--line); }
-  .stat b { display: block; font-family: var(--head); font-size: 30px; line-height: 1.1; font-weight: 800; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stat span { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  /* Cover: soldering, conveyor and port footage in the soil palette */
+  .hero { position: relative; overflow: hidden; background: #170c07; --dark: 23, 12, 7; }
+  #cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--dark), .95), rgba(var(--dark), .86) 32%, rgba(var(--dark), .3) 64%, rgba(var(--dark), .08) 82%), linear-gradient(transparent 62%, rgba(var(--dark), .6)); pointer-events: none; }
+  .freeze { position: absolute; z-index: 2; right: 16px; top: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(var(--dark), .6); display: grid; place-items: center; }
+  .freeze::before { content: ""; width: 10px; height: 12px; border: solid #fff; border-width: 0 3px; } .freeze[aria-pressed="true"]::before { border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: #fff; width: 0; height: 0; margin-left: 3px; }
+  .hero .wrap { position: relative; z-index: 2; min-height: 580px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 40px; padding-bottom: 98px; color: #f0e2d3; }
+  .hero .wrap > * { animation: rise .8s cubic-bezier(.2, .7, .3, 1) backwards; } .hero .role { animation-delay: .12s !important; } .hero .say { animation-delay: .22s !important; } .hero .acts { animation-delay: .32s !important; }
+  @keyframes rise { from { opacity: 0; translate: 0 24px; } }
+  .hero h1 { font-size: clamp(38px, 4.1vw, 58px); line-height: 1.14; letter-spacing: -.02em; color: #fff; }
+  .hero .role { margin-top: 14px; font-size: 19px; line-height: 1.5; color: #ffb764; font-weight: 500; }
+  .hero .say { margin-top: 16px; max-width: 27em; font-size: 17px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .acts a { padding: 12px 24px; border-radius: 14px; border: 1px solid #c94d1d; text-decoration: none; font-weight: 500; transition: background .2s, border-color .2s, translate .2s; } .acts a:hover { translate: 0 -2px; }
+  .acts a:first-child { background: #c94d1d; color: #fff; } .acts a:first-child:hover { background: #a93c12; } .acts a + a { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .5); color: #fff; } .acts a + a:hover { background: rgba(255, 255, 255, .22); border-color: #fff; }
 
-  /* sections */
-  section { padding: 88px 0; }
-  section.alt { background: var(--bg-alt); }
-  .sec-head { margin-bottom: 40px; }
-  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 0; font-weight: 800; }
+  /* Every frame is rounded: --r outside, --r2 for what sits inside it */
+  .high { position: relative; z-index: 2; margin-top: -58px; }
+  .high ul { max-width: 984px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--soil); border-radius: var(--r); overflow: hidden; box-shadow: 0 18px 40px rgba(47, 28, 18, .28); }
+  .high li + li { border-left: 1px solid #553726; }
+  .high a { display: block; height: 100%; padding: 26px 18px 28px 26px; text-decoration: none; color: #e8d9c8; font-size: 14.5px; line-height: 1.5; transition: background .25s; } .high a:hover { background: var(--clay); color: #fff; }
+  .high span.t { display: block; font-size: 15px; }
+  .high b { display: block; margin: 2px 0 6px; font-size: 48px; line-height: 1.15; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; }
+  .high small { font-size: 18px; font-weight: 400; letter-spacing: 0; }
 
-  /* experience timeline */
-  .timeline { position: relative; display: grid; gap: 20px; }
-  .timeline::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--line) 80%); }
-  .job { position: relative; padding-left: 60px; }
-  .job .dot { position: absolute; left: 0; top: 18px; width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; box-shadow: var(--shadow); }
-  .job .dot svg { width: 20px; height: 20px; fill: var(--accent); }
-  .job.current .dot { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border: 0; }
-  .job.current .dot svg { fill: #fff; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(28,20,16,.04), 0 16px 40px rgba(28,20,16,.1); border-color: #f3d9c9; }
-  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-  .head h3 { font-size: 19px; margin: 0; }
-  .date { font-size: 13px; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  .org { color: var(--soft); font-size: 14.5px; margin: 4px 0 14px; font-weight: 500; }
-  .card ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
-  .card ul li { position: relative; padding-left: 20px; margin-bottom: 8px; }
-  .card ul li:last-child { margin-bottom: 0; }
-  .card ul li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent-2); transform: rotate(45deg); }
-  .card ul b { color: var(--ink); font-weight: 600; }
+  section .wrap { padding-top: 80px; padding-bottom: 80px; }
+  section:nth-of-type(even) { background: var(--sand); }
+  h2 { font-size: 34px; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 28px; }
+  h3 { font-size: 21px; line-height: 1.35; letter-spacing: -.01em; }
+  .org { color: var(--clay); font-weight: 500; }
+  time { font-size: 14.5px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  time.now::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--clay); vertical-align: 1px; animation: now 1.8s ease-out infinite; }
+  @keyframes now { from { box-shadow: 0 0 0 0 rgba(182, 67, 26, .55); } to { box-shadow: 0 0 0 9px rgba(182, 67, 26, 0); } }
+  .pts { display: grid; gap: 8px; margin-top: 14px; }
+  .pts li { position: relative; padding-left: 19px; }
+  .pts li::before { content: ""; position: absolute; left: 2px; top: .64em; width: 6px; height: 6px; border-radius: 50%; background: var(--clay); }
 
-  /* projects */
-  .feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; padding: 0; overflow: hidden; margin-bottom: 24px; }
-  .feature .shot { background: linear-gradient(160deg, var(--dark-2), var(--dark)); padding: 28px; display: flex; align-items: center; }
-  .feature .shot img { border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.08); }
-  .feature .body { padding: 30px 30px 28px; display: flex; flex-direction: column; }
-  .tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .feature h3 { font-size: 23px; margin: 0 0 4px; line-height: 1.25; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 18px; }
-  .kpi { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-  .kpi b { display: block; font-family: var(--head); font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
-  .kpi span { font-size: 12px; color: var(--soft); }
-  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .projects .card { display: flex; flex-direction: column; }
-  .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 16px; }
-  .icon svg { width: 22px; height: 22px; fill: var(--accent); }
-  .projects h3 { font-size: 18px; margin: 0 0 2px; line-height: 1.3; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .chip { font-size: 12.5px; padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
-  .projects .chips { margin-top: auto; padding-top: 18px; }
-  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-weight: 600; color: var(--accent-dark); }
-  .more:hover { gap: 10px; text-decoration: none; }
-  .more { transition: gap .2s; }
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 56px; align-items: start; }
+  .prose { font-size: 17px; } .prose p + p { margin-top: 14px; }
+  .facts { background: var(--sand); border-radius: var(--r); padding: 10px 26px; }
+  .facts div { padding: 14px 0; } .facts div + div { border-top: 1px solid var(--rule); }
+  .facts dt { font-size: 14px; font-weight: 400; color: var(--body); } .facts dd { color: var(--ink); font-weight: 500; line-height: 1.45; }
 
-  /* education */
-  .edu { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
-  .gpa { display: flex; gap: 14px; margin: 6px 0 18px; flex-wrap: wrap; }
-  .gpa div { background: var(--accent-soft); border-radius: 12px; padding: 10px 16px; }
-  .gpa b { font-family: var(--head); font-size: 24px; color: var(--accent-dark); display: block; line-height: 1.2; }
-  .gpa span { font-size: 12.5px; color: var(--muted); }
-  .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .certs li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
-  .certs li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .certs li::before { display: none; }
-  .certs svg { width: 20px; height: 20px; flex: none; fill: var(--accent); margin-top: 2px; }
-  .certs b { display: block; color: var(--ink); font-weight: 600; line-height: 1.4; }
-  .certs span { font-size: 13.5px; color: var(--soft); }
-  .card h3.small { font-size: 18px; margin: 0 0 14px; }
+  .card { background: #fff; border-radius: var(--r); box-shadow: 0 1px 3px rgba(60, 35, 15, .1), 0 14px 36px rgba(60, 35, 15, .1); overflow: hidden; }
+  .list { display: grid; gap: 26px; }
+  .row { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 32px; padding: 32px 36px 34px 32px; }
+  .logo { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line), 0 8px 22px rgba(60, 35, 15, .16); transition: scale .35s; } .row:hover .logo { scale: 1.05; }
+  .pics { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; } .pics a { color: var(--body); font-size: 13.5px; text-decoration: none; } .pics img { height: 184px; width: auto; margin-bottom: 7px; border-radius: var(--r2); box-shadow: 0 0 0 1px var(--line); transition: translate .25s, box-shadow .25s; } .pics a:hover { color: var(--clay); } .pics a:hover img { translate: 0 -4px; box-shadow: 0 10px 24px rgba(60, 35, 15, .24); }
+  time b { font-weight: inherit; color: inherit; }
+  /* Timeline: dates left of the line, one stop per role */
+  .tl { position: relative; --rail: 126px; --at: 100px; padding-left: var(--rail); }
+  .tl::before, .tl::after { content: ""; position: absolute; left: calc(var(--at) - 2px); top: 44px; bottom: 30px; width: 4px; border-radius: 4px; background: var(--line); } .tl::after { background: linear-gradient(var(--clay), #e08a2e); transform-origin: top; transform: scaleY(var(--p, 0)); }
+  .tl .row { overflow: visible; position: relative; z-index: 1; }
+  .tl .row::before { content: ""; position: absolute; z-index: 1; left: calc(var(--at) - var(--rail) - 9px); top: 36px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid #d9c6ab; transition: background .35s, border-color .35s, scale .35s; }
+  .tl .past::before { background: var(--clay); border-color: #fff; box-shadow: 0 0 0 3px var(--clay); scale: .95; } .tl .row:has(.now)::before { background: var(--clay); border-color: #fff; animation: stop 1.8s ease-out infinite; }
+  @keyframes stop { from { box-shadow: 0 0 0 3px var(--clay), 0 0 0 3px rgba(182, 67, 26, .5); } to { box-shadow: 0 0 0 3px var(--clay), 0 0 0 15px rgba(182, 67, 26, 0); } }
+  @media (min-width: 1241px) { .tl time { position: absolute; left: calc(0px - var(--rail)); top: 32px; width: 80px; text-align: right; line-height: 1.35; } .tl time b { display: block; font-size: 17px; font-weight: 600; } .tl time span { font-weight: 400; font-size: 13.5px; color: var(--body); } .tl time.now::before { display: none; } .tl time.now span { color: var(--clay); font-weight: 500; } }
+  .txt > .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
 
-  /* awards */
-  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-  .award { display: flex; flex-direction: column; gap: 6px; }
-  .award .rank { font-family: var(--head); font-weight: 800; font-size: 15px; color: var(--accent-dark); }
-  .award h3 { font-size: 16.5px; margin: 0; line-height: 1.35; }
-  .award p { margin: 0; font-size: 14px; color: var(--soft); }
+  .p header { padding: 28px 32px 0; } .p header > div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; } .p h3 { font-size: 24px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 32px; padding: 20px 32px 32px; } .split > * { grid-column: 2; } .split .go { margin-top: 20px; font-size: 14px; } .split .go a { display: block; width: fit-content; margin: 0 0 10px; }
+  .split > .shots { grid-column: 1; grid-row: 1 / 4; }
+  .shots > a { display: block; overflow: hidden; border-radius: var(--r2); background: var(--soil); } .shots > a img { width: 100%; transition: opacity .25s; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; align-items: start; }
+  .thumbs button { border: 0; background: none; padding: 0; text-align: left; font-size: 14px; line-height: 1.5; }
+  .thumbs img { width: 100%; border-radius: 9px; margin-bottom: 7px; opacity: .6; transition: opacity .2s; }
+  .thumbs button:hover img, .thumbs [aria-pressed="true"] img { opacity: 1; } .thumbs [aria-pressed="true"] { color: var(--ink); font-weight: 500; } .thumbs [aria-pressed="true"] img { box-shadow: 0 0 0 3px var(--clay); }
 
-  /* skills */
-  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .skills h3 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
-  .skills h3 svg { width: 20px; height: 20px; fill: var(--accent); }
-  .skills .chips { margin-top: 0; }
-  .skills .chip { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+  .full { padding: 14px 32px 32px; } .go { margin-top: 24px; } .go a { display: inline-block; margin-right: 12px; padding: 10px 20px; border-radius: 12px; background: var(--soil); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; transition: background .2s, translate .2s; } .go a:hover { background: var(--clay); translate: 0 -2px; }
+  .geo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 24px; }
+  .map { display: block; width: 100%; height: auto; border-radius: var(--r2); background: #21120b; font: 400 14px Lexend, sans-serif; }
+  .land { fill: #43291b; stroke: #6d4a35; } .flow path { fill: none; stroke: #f0a63c; opacity: .55; stroke-dasharray: 4 7; animation: flow 1.6s linear infinite; } @keyframes flow { to { stroke-dashoffset: -22; } }
+  .cust { fill: #f4c98a; fill-opacity: .88; stroke: #43291b; stroke-width: .8; } .opt { fill: #fff; stroke: #21120b; stroke-width: 1.4; } .dc { fill: #e2571f; stroke: #fff; stroke-width: 2.5; } .ring { fill: none; stroke: #ff8a4c; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ring 2.2s ease-out infinite; } @keyframes ring { from { transform: scale(1); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+  .ref { fill: #fff; stroke: #21120b; stroke-width: 1.4; paint-order: stroke; } .lead { fill: none; stroke: #c9ae95; } .map text { fill: #ecdccb; } .map .k { font-size: 22px; font-weight: 600; fill: #fff; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 13.5px; } figcaption span { display: inline-flex; align-items: center; gap: 8px; } figcaption i { width: 11px; height: 11px; background: #e3b06c; border-radius: 50%; } figcaption .k0 { background: #e2571f; } figcaption .k2 { width: 10px; height: 10px; border-radius: 1px; background: #fff; border: 1.5px solid var(--ink); rotate: 45deg; }
+  h4 { margin: 0 0 12px; font-size: 18px; font-weight: 600; color: var(--ink); } .cap { margin-top: 12px; font-size: 13.5px; line-height: 1.55; }
+  .cmp table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; } .cmp th { padding: 0 16px 0 0; text-align: left; font-weight: 400; } .cmp thead th { padding-bottom: 8px; font-size: 13px; line-height: 1.4; vertical-align: bottom; } .cmp td { width: 29%; padding: 9px 12px 9px 0; } .cmp tbody tr { border-top: 1px solid var(--line); } .cmp tbody th { line-height: 1.4; color: var(--ink); } .cmp tbody tr:first-child > * { font-weight: 600; color: var(--ink); }
+  .bar { display: block; line-height: 1.3; } .bar::after { content: ""; display: block; width: var(--v); height: 8px; margin-top: 5px; border-radius: 4px; background: #d6b48c; } .cmp tr:first-child .bar::after { background: var(--clay); }
+  .js .rv .bar::after { transform: scaleX(0); transform-origin: left; } .js .rv.in .bar::after { transform: none; transition: transform .9s .35s cubic-bezier(.2, .7, .3, 1); }
+  .steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: s; font-size: 15px; } .steps li { counter-increment: s; } .steps b { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 16.5px; } .steps b::before { content: counter(s); flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--clay); color: #fff; font-size: 15px; } .steps li:not(:last-child) b::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--rule); }
 
-  /* contact */
-  .contact { background: var(--dark); color: #fff; position: relative; overflow: hidden; text-align: center; }
-  .contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 300px at 50% 0%, rgba(232,98,42,.35), transparent 70%); }
-  .contact .wrap { position: relative; }
-  .contact h2 { color: #fff; margin-bottom: 12px; }
-  .contact p { color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto 28px; }
-  .contact .links { justify-content: center; }
-  footer { background: var(--dark); color: rgba(255,255,255,.45); font-size: 13.5px; text-align: center; padding: 0 0 32px; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .pick button { border: 1px solid var(--rule); border-radius: 99px; background: #fff; padding: 8px 19px; font-size: 15px; transition: background .2s, color .2s; } .pick button:hover { background: var(--sand); }
+  .pick [aria-pressed="true"], .pick [aria-pressed="true"]:hover { background: var(--soil); border-color: var(--soil); color: #fff; }
+  .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .certs li { display: flex; flex-direction: column; padding: 10px 10px 0; } .certs li[hidden] { display: none; } .certs li:hover, .a:hover { translate: 0 -5px !important; }
+  .certs img, .a img { width: 100%; aspect-ratio: 8/5; object-fit: cover; object-position: top; border-radius: var(--r2); background: #f6f3ef; margin-bottom: 14px; }
+  .certs .who { display: flex; gap: 12px; padding: 0 10px; } .certs .who > div { min-width: 0; } .certs .by { flex: none; width: 44px; height: 44px; aspect-ratio: 1; object-fit: contain; margin: 2px 0 0; border-radius: 11px; background: #fff; box-shadow: 0 0 0 1px var(--line); } .certs li > p { padding: 0 10px; } .certs h3 { font-size: 16.5px; letter-spacing: 0; }
+  .certs p { font-size: 14.5px; line-height: 1.6; margin-top: 3px; } .certs li > p:last-child { margin-top: auto; padding-top: 12px; padding-bottom: 18px; display: flex; justify-content: space-between; }
+  .more { margin-top: 28px; border: 1px solid var(--clay); border-radius: 12px; background: #fff; padding: 11px 22px; font-size: 15px; font-weight: 500; color: var(--clay); transition: background .2s, color .2s; } .more:hover { background: var(--clay); color: #fff; }
 
-  /* reveal */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    .photo::before { animation: none; }
-    .card, .btn { transition: none; }
+  .aw { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .a { padding: 12px; } .a img { aspect-ratio: 2/1; object-position: 50% 12%; } .a > div { padding: 4px 14px 16px; } .a h3 { font-size: 19px; } .a .top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; } .a .org { margin-bottom: 6px; }
+
+  .sk { background: var(--sand); border-radius: var(--r); padding: 8px 30px; }
+  .sk > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: baseline; padding: 20px 0; } .sk > div + div { border-top: 1px solid var(--rule); } .sk dt { font-size: 17px; } .sk dd { display: flex; flex-wrap: wrap; gap: 10px; } .sk dd > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 9px; padding: 8px 15px; border-radius: 13px; background: #fff; box-shadow: 0 1px 2px rgba(60, 35, 15, .12); color: var(--ink); font-size: 15px; transition: translate .2s, box-shadow .2s; } .sk dd > span:hover { translate: 0 -2px; box-shadow: 0 6px 16px rgba(60, 35, 15, .16); } .sk svg { width: 19px; height: 19px; } .sk small { font-size: 13.5px; color: var(--body); }
+
+  footer { background: var(--soil); color: #e8d9c8; } footer h2 { color: #fff; margin-bottom: 8px; }
+  footer .wrap { padding-top: 64px; padding-bottom: 64px; }
+  .reach { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+  .reach a { display: grid; justify-items: start; gap: 14px; height: 100%; padding: 20px; border-radius: var(--r); background: var(--soil2); color: #e8d9c8; text-decoration: none; font-size: 13.5px; line-height: 1.5; transition: background .2s, translate .25s; } .reach a:hover { background: #5b3926; translate: 0 -4px; }
+  .src { margin-top: 30px; font-size: 13.5px; } .src a { color: inherit; } .reach b { display: block; color: #fff; font-size: 17px; } .reach span { min-width: 0; overflow-wrap: anywhere; } .reach i { width: 52px; height: 52px; display: grid; place-items: center; background: #fff; border-radius: 14px; } .reach svg { width: 29px; height: 29px; }
+
+  .js .rv { opacity: 0; translate: 0 22px; } .js .rv.in { opacity: 1; translate: none; transition: opacity .6s, translate .5s cubic-bezier(.2, .7, .3, 1); }
+
+  @media (min-width: 1001px) and (max-height: 760px) { .side { padding-top: 18px; padding-bottom: 16px; } .me img { width: 104px; height: 104px; margin-bottom: 8px; } .side nav { margin: 12px 0; } .side nav a { padding: 6px 16px; } .foot { gap: 10px; } }
+  @media (min-width: 1001px) and (max-width: 1240px) { .side { padding-left: 14px; padding-right: 14px; } .me { font-size: 13px; } }
+  @media (max-width: 1240px) { :root { --side: 240px; } .wrap { padding-left: 36px; padding-right: 36px; } .high { padding: 0 36px; } .high b { font-size: 38px; } .high a { padding-left: 18px; padding-right: 10px; } .about { grid-template-columns: minmax(0, 1fr) 270px; gap: 36px; } .tl { --rail: 42px; --at: 12px; } .tl time.now::before { display: none; } .reach { grid-template-columns: 1fr 1fr; }
+    .geo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .split { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 18px; } .split > *, .split > .shots { grid-column: 1; grid-row: auto; margin: 0 !important; } }
+  @media (max-width: 1000px) {
+    html { scroll-padding-top: 64px; }
+    main, footer { margin-left: 0; }
+    .side { position: sticky; inset: 0 0 auto; width: auto; flex-direction: row; align-items: center; gap: 12px; padding: 0 20px; height: 64px; overflow: visible; }
+    .me { display: flex; align-items: center; gap: 12px; margin-right: auto; text-align: left; } .me img { width: 42px; height: 42px; margin: 0; border-width: 2px; } .me b { font-size: 16px; } .me span.r, .cv, .soc { display: none; }
+    .foot { margin: 0; } .menu { display: block; }
+    .side nav { display: none; margin: 0; position: absolute; top: 64px; left: 0; right: 0; background: var(--soil); padding: 8px 12px 16px; border-radius: 0 0 var(--r) var(--r); } .open nav { display: grid !important; } .side nav a { padding: 11px 12px; font-size: 16px; }
   }
-
-  @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
-    .photo { order: -1; width: 180px; height: 180px; justify-self: start; }
-    .photo .badge { display: none; }
-    .stats .grid { grid-template-columns: repeat(2, 1fr); }
-    .feature, .edu, .skills { grid-template-columns: 1fr; }
-    .projects { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    :root { --r: 18px; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero .wrap { min-height: 0; padding-top: 268px; padding-bottom: 82px; } .hero h1 { font-size: 36px; } .hero .role { font-size: 17px; margin-top: 10px; } .hero .say { font-size: 16px; margin-top: 12px; } .acts { margin-top: 22px; }
+    .hero::after { background: linear-gradient(transparent 120px, rgba(var(--dark), .8) 270px, rgb(var(--dark)) 336px); }
+    #cover { height: 340px; }
+    .high { margin-top: -44px; padding: 0 20px; } .high ul { grid-template-columns: 1fr 1fr; } .high a { padding: 18px 10px 20px 18px; font-size: 13.5px; } .high b { font-size: 34px; } .high li:nth-child(3) { border-left: 0; } .high li:nth-child(n+3) { border-top: 1px solid #553726; }
+    section .wrap { padding-top: 54px; padding-bottom: 54px; } h2 { font-size: 28px; margin-bottom: 20px; } h3 { font-size: 19px; }
+    .about, .aw { grid-template-columns: minmax(0, 1fr); } .about { gap: 26px; } .prose { font-size: 16px; } .list, .aw { gap: 20px; }
+    .tl { --rail: 30px; --at: 9px; } .tl .row::before { top: 44px; }
+    .row { grid-template-columns: 68px minmax(0, 1fr); column-gap: 16px; padding: 20px 20px 24px; } .logo { width: 68px; height: 68px; grid-row: 1 / 3; } .txt { display: contents; } .pts, .pics { grid-column: 1 / -1; } .org { grid-column: 2; }
+    .txt > .hd, .a .top, .p header > div { flex-direction: column; } .pics { gap: 12px; } .pics img { height: 118px; }
+    .p header { padding: 20px 20px 0; } .p h3 { font-size: 20px; } .split { padding: 16px 20px 24px; } .thumbs { gap: 8px; } .thumbs button { font-size: 13px; }
+    .full { padding: 12px 20px 24px; } .map text { font-size: 21px; } .map .k { font-size: 30px; } .steps { grid-template-columns: minmax(0, 1fr); gap: 20px; } .steps b::after { display: none; } .cmp table { font-size: 13.5px; } .cmp thead th { font-size: 12.5px; } .cmp th, .cmp td { padding-right: 8px; }
+    .pick button { font-size: 14px; padding: 7px 14px; } .certs { grid-template-columns: 1fr 1fr; gap: 14px; } .certs li { padding: 7px 7px 0; } .certs .who { flex-direction: column; gap: 8px; } .certs .who, .certs li > p { padding-left: 6px; padding-right: 6px; } .certs .by { width: 36px; height: 36px; border-radius: 9px; } .certs h3 { font-size: 14.5px; } .certs p { font-size: 13.5px; } .certs li > p:last-child { flex-wrap: wrap; gap: 0 10px; }
+    .sk { padding: 6px 20px; } .sk > div { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 0; } .reach { gap: 12px; } .reach a { padding: 16px; }
   }
-  @media (max-width: 640px) {
-    nav ul { display: none; }
-    .hero { padding: 104px 0 110px; }
-    section { padding: 64px 0; }
-    .stat b { font-size: 24px; }
-    .kpis { grid-template-columns: repeat(3, 1fr); }
-    .job { padding-left: 0; }
-    .job .dot, .timeline::before { display: none; }
-    .card { padding: 20px; }
-    .feature .body { padding: 22px 20px; }
-    .feature .shot { padding: 16px; }
-  }
+  @media (max-width: 360px) { .side { padding: 0 14px; gap: 8px; } .me { gap: 8px; } .me b { font-size: 14px; } .lang button { padding: 4px 9px; } .menu { padding: 7px 9px; } .certs, .reach { grid-template-columns: minmax(0, 1fr); } }
+  @media print { .js .rv { opacity: 1; translate: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .js .rv { opacity: 1; translate: none; } }
 </style>
 </head>
 <body id="top">
-
-<nav id="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top"><span>QB</span>Nguyen Quoc Bao</a>
-    <ul>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<a class="skip" href="#about"><span lang="en">Skip to content</span><span lang="vi">Tới nội dung chính</span></a>
+<header class="side" id="bar">
+  <a class="me" href="#top"><img src="img/avatar.webp" width="400" height="400" alt=""><b><span lang="en">Nguyen Quoc Bao</span><span lang="vi">Nguyễn Quốc Bảo</span></b><span class="r">Co-Project Leader, VSCC 2027<br><span lang="en">Logistics and Supply Chain Management student at UTH</span><span lang="vi">Sinh viên Logistics và Quản lý chuỗi cung ứng, UTH</span></span></a>
+  <nav id="nav">
+    <a href="#about"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a>
+    <a href="#education"><span lang="en">Education</span><span lang="vi">Học vấn</span></a>
+    <a href="#experience"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></a>
+    <a href="#projects"><span lang="en">Projects</span><span lang="vi">Dự án</span></a>
+    <a href="#certificates"><span lang="en">Certificates</span><span lang="vi">Chứng chỉ</span></a>
+    <a href="#awards"><span lang="en">Awards</span><span lang="vi">Giải thưởng</span></a>
+    <a href="#skills"><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></a>
+  </nav>
+  <div class="foot">
+    <div class="lang" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="vi" aria-label="Tiếng Việt">VI</button></div>
+    <a class="cv" href="cv.pdf" target="_blank" rel="noopener"><span lang="en">View CV</span><span lang="vi">Xem CV</span></a>
+    <div class="soc"><a href="mailto:nqbao.vscc@gmail.com" aria-label="Email"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg></a><a href="https://www.linkedin.com/in/quocbaolscm" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/dongsun2305" aria-label="GitHub" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="https://www.facebook.com/nguyen.quoc.bao.441684" aria-label="Facebook" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a></div>
   </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow"><i></i>Open to a 6-month internship from January 2027</div>
-      <h1>Nguyen <em>Quoc Bao</em></h1>
-      <div class="role">Supply Chain &amp; Data Analytics · Ho Chi Minh City</div>
-      <p>Third-year Logistics and Supply Chain Management student at the University of Transport Ho Chi Minh City (UTH), combining supply chain analytics with cross-functional operational leadership. I work on supply planning, demand forecasting, network design and Power BI reporting, and I co-lead the Vietnam Supply Chain Challenge 2027.</p>
-      <div class="links">
-        <a class="btn primary" href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-        <a class="btn ghost" href="https://github.com/dongsun2305" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a>
-        <a class="btn ghost" href="https://www.facebook.com/nguyen.quoc.bao.441684" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Facebook</a>
-        <a class="btn ghost" href="mailto:nqbao.vscc@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l10 6.25L22 6.4V6H2zm20 2.75-9.47 5.92a1 1 0 0 1-1.06 0L2 8.75V18h20V8.75z"/></svg>Email</a>
-      </div>
-    </div>
-    <div class="photo">
-      <img src="photo.jpg" alt="Portrait of Nguyen Quoc Bao" width="280" height="280">
-      <div class="badge">GPA <b>3.71</b>/4.00</div>
-    </div>
-  </div>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
-<div class="stats">
-  <div class="wrap grid">
-    <div class="stat reveal"><b>123</b><span>paid teams secured for VSCC 2027 (53% conversion)</span></div>
-    <div class="stat reveal"><b>1,000+</b><span>registrants managed across competition workflows</span></div>
-    <div class="stat reveal"><b>2nd</b><span>Runner-Up among 150+ teams, LOGISTIHUB 2026</span></div>
-    <div class="stat reveal"><b>31,729</b><span>orders analyzed in the AtliQ Mart Power BI project</span></div>
-  </div>
+<main>
+<div class="hero">
+<video id="cover" poster="img/hero.webp" width="1280" height="660" muted loop playsinline preload="none" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+<button class="freeze" id="freeze" type="button" aria-pressed="false" aria-label="Pause motion / Dừng chuyển động"></button>
+<div class="wrap">
+  <h1><span lang="en">Nguyen Quoc Bao</span><span lang="vi">Nguyễn Quốc Bảo</span></h1>
+  <p class="role">Co-Project Leader<br>Vietnam Supply Chain Challenge 2027</p>
+  <p class="say"><span lang="en">Third-year student in Logistics and Supply Chain Management at UTH, interested in supply planning, production and supply chain data.</span><span lang="vi">Sinh viên năm ba ngành Logistics và Quản lý chuỗi cung ứng tại UTH, quan tâm đến Supply Planning, Production và dữ liệu chuỗi cung ứng.</span></p>
+  <div class="acts"><a href="#experience"><span lang="en">See my experience</span><span lang="vi">Xem kinh nghiệm</span></a><a href="mailto:nqbao.vscc@gmail.com"><span lang="en">Email me</span><span lang="vi">Gửi email</span></a></div>
+</div></div>
+
+<div class="high"><ul>
+  <li><a href="#education"><span class="t">GPA</span><b><i style="font-style:normal" data-n="3.71">3.71</i> <small>/ 4.00</small></b><span lang="en">4.00 in Inventory and Operations Management</span><span lang="vi">4.00 môn Tồn kho và Vận hành sản xuất</span></a></li>
+  <li><a href="#experience"><span class="t">Leadership</span><b><i style="font-style:normal" data-n="39">39</i> <small><span lang="en">people</span><span lang="vi">người</span></small></b><span lang="en">34 at VSCC 2027, 5 in my ASCC team</span><span lang="vi">34 ở VSCC 2027, 5 ở team ASCC</span></a></li>
+  <li><a href="#awards"><span class="t"><span lang="en">Awards</span><span lang="vi">Giải thưởng</span></span><b>Top <i style="font-style:normal" data-n="3">3</i></b><span lang="en">of 150+ teams at LOGISTIHUB 2026</span><span lang="vi">trong hơn 150 đội, LOGISTIHUB 2026</span></a></li>
+  <li><a href="#certificates"><span class="t"><span lang="en">Certificates</span><span lang="vi">Chứng chỉ</span></span><b><i style="font-style:normal" data-n="15">15</i></b>Google, VILAS, Six Sigma, Microsoft</a></li>
+</ul></div>
+
+<section id="about"><div class="wrap"><h2 class="rv"><span lang="en">About</span><span lang="vi">Giới thiệu</span></h2><div class="about rv"><div class="prose">
+  <p><span lang="en">I study Logistics and Supply Chain Management at UTH. Before that I was a student at Tien Giang High School for the Gifted.</span><span lang="vi">Mình đang học ngành Logistics và Quản lý chuỗi cung ứng tại UTH. Trước đó mình học THPT Chuyên Tiền Giang.</span></p>
+  <p><span lang="en">I have been with VILAS Supply Chain Club since May 2025. I started as a member of the Operations Department, became Head of HR &amp; Operations for two ASCC events, and now co-lead Vietnam Supply Chain Challenge 2027. My work covers planning, staffing, partners, and the Google Sheets and Apps Script system that our departments share.</span><span lang="vi">Từ tháng 5/2025 mình tham gia VILAS Supply Chain Club. Mình bắt đầu ở ban Operations, sau đó làm Head of HR &amp; Operations cho hai kỳ ASCC và hiện là Co-Project Leader của Vietnam Supply Chain Challenge 2027. Việc của mình gồm lập kế hoạch, phân bổ nhân sự, làm việc với đối tác và xây hệ thống Google Sheets, Apps Script cho các ban dùng chung.</span></p>
+  <p><span lang="en">Through competitions and courses I have worked on demand forecasting, facility location, MRP and DRP, vehicle routing and OTIF analysis. I mainly use Excel and Power BI, and I am learning SQL and Python.</span><span lang="vi">Qua các cuộc thi và khóa học, mình đã làm dự báo nhu cầu, chọn vị trí kho, MRP và DRP, định tuyến xe và phân tích OTIF. Mình dùng Excel và Power BI là chính, SQL và Python đang học thêm.</span></p>
 </div>
+<dl class="facts">
+  <div><dt><span lang="en">Looking for</span><span lang="vi">Đang tìm</span></dt><dd><span lang="en">Six-month internship, full-time</span><span lang="vi">Thực tập 6 tháng, toàn thời gian</span></dd></div>
+  <div><dt><span lang="en">From</span><span lang="vi">Bắt đầu</span></dt><dd><span lang="en">January 2027</span><span lang="vi">Tháng 01/2027</span></dd></div>
+  <div><dt><span lang="en">Fields</span><span lang="vi">Mảng</span></dt><dd>Supply Planning, Production, Supply Chain Analytics</dd></div>
+  <div><dt><span lang="en">Based in</span><span lang="vi">Nơi ở</span></dt><dd><span lang="en">Ho Chi Minh City</span><span lang="vi">TP.HCM</span></dd></div>
+</dl></div></div></section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Experience</div><h2>Leadership &amp; operations</h2></div>
-    <div class="timeline">
-      <div class="job current reveal">
-        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5.2 4.73L18.18 21 12 17.27 5.82 21 7.2 14l-5.2-4.73 7.1-1.01z"/></svg></div>
-        <div class="card">
-          <div class="head"><h3>Co-Project Leader</h3><span class="date">Aug 2026 - Present</span></div>
-          <div class="org">Vietnam Supply Chain Challenge 2027 · VILAS Supply Chain Club</div>
-          <ul>
-            <li><b>Team leadership:</b> Lead 15+ members across Academy and HR &amp; Operations within a 30+ member organizing committee, aligning cross-functional priorities and coordinating industry experts, judges, corporate partners, mentors and advisors.</li>
-            <li><b>Workflow redesign:</b> Redesigned operational workflows across four departments with centralized management systems, Google Apps Script and AI-assisted automation, reducing manual processing time by an estimated 50%+.</li>
-            <li><b>Participant acquisition:</b> Restructured acquisition through clustered sales and consolidated follow-up shifts, securing 123 paid teams at a 53% conversion rate while managing workflows for 1,000+ registrants.</li>
-            <li><b>Planning:</b> Replanned competition milestones and training schedules around participant needs, stakeholder availability and resource constraints.</li>
-            <li><b>Academic program:</b> Directed academic strategies for Information Day, The Fresh Connection training and business case development, with academic feedback above 4.8/5.0.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job reveal">
-        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h7v-2.5c0-.85.33-2.34 2.37-3.47A12.3 12.3 0 0 0 8 13zm8 0c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
-        <div class="card">
-          <div class="head"><h3>Head of Human Resources &amp; Operations</h3><span class="date">Jun 2026 - Aug 2026</span></div>
-          <div class="org">Asia Supply Chain Career Events #29 and #30 · VILAS Supply Chain Club</div>
-          <ul>
-            <li><b>Resource planning:</b> Directed a five-member team and aligned staffing with two Project Leaders and two Department Heads through a centralized Resource Map, achieving zero staffing gaps.</li>
-            <li><b>Process:</b> Established the department's first standardized email workflow using Mailchimp, with internal training, strengthening communication consistency and operational readiness.</li>
-            <li><b>On-site execution:</b> Resolved on-site bottlenecks and coordinated resources across two events serving 200+ participants, maintaining 100% on-time schedule execution.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job reveal">
-        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3h-4.18A3 3 0 0 0 12 1a3 3 0 0 0-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1zm-2 14-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg></div>
-        <div class="card">
-          <div class="head"><h3>Member of Human Resources &amp; Operations</h3><span class="date">Aug 2025 - Mar 2026</span></div>
-          <div class="org">Vietnam Supply Chain Challenge 2026 · VILAS Supply Chain Club</div>
-          <ul>
-            <li>Executed operational tasks across all competition stages with 5+ teammates under the Head of HR &amp; Operations, keeping planning on track.</li>
-            <li>Led the participant-sourcing outreach function, nearly doubling the number of registered contestant teams compared with the previous year.</li>
-            <li>Managed technical operations for sessions with 200+ attendees, covering presentation control, AV setup and real-time support.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job reveal">
-        <div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5zM6 18.5A1.5 1.5 0 1 1 7.5 17 1.5 1.5 0 0 1 6 18.5zm13.5-9 1.96 2.5H17V9.5zM18 18.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg></div>
-        <div class="card">
-          <div class="head"><h3>Member of Operations Department</h3><span class="date">May 2025 - Feb 2026</span></div>
-          <div class="org">Asia Supply Chain Career Events #27 and #28</div>
-          <ul>
-            <li>Supported event operations and logistics: logistics preparation, equipment and material setup, on-site coordination and monitoring the event run-down.</li>
-            <li>Recognized as <b>Best Performing Member</b> of the department.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="education"><div class="wrap"><h2 class="rv"><span lang="en">Education</span><span lang="vi">Học vấn</span></h2><div class="list">
+  <article class="row card rv"><img class="logo" src="img/logos/uth.webp" width="176" height="176" loading="lazy" alt="" style="border:1px solid var(--line)"><div class="txt"><div class="hd"><h3><span lang="en">University of Transport Ho Chi Minh City (UTH)</span><span lang="vi">Đại học Giao thông vận tải TP.HCM (UTH)</span></h3><time><b>2024</b> <span>- 2028</span></time></div><p class="org"><span lang="en">Logistics and Supply Chain Management</span><span lang="vi">Logistics và Quản lý chuỗi cung ứng</span></p>
+    <ul class="pts">
+      <li><span lang="en">GPA 3.71 / 4.00, with 4.00 in both Inventory Management and Production and Operations Management.</span><span lang="vi">GPA 3.71 / 4.00, riêng Quản trị tồn kho và Quản trị vận hành sản xuất đều đạt 4.00.</span></li>
+      <li><span lang="en">Academic Encouragement Scholarship and Five-Good Student at institute level, 2024 - 2025.</span><span lang="vi">Học bổng khuyến khích học tập và Sinh viên 5 tốt cấp Viện, 2024 - 2025.</span></li>
+    </ul><div class="pics"><a href="img/certs/sv5t-poster.webp" target="_blank" rel="noopener"><img src="img/certs/sv5t-poster.webp" width="900" height="900" loading="lazy" alt=""><span lang="en">Five-Good Student</span><span lang="vi">Sinh viên 5 tốt</span></a><a href="img/certs/sv5t.webp" target="_blank" rel="noopener"><img src="img/certs/sv5t.webp" width="1018" height="1414" loading="lazy" alt=""><span lang="en">Certificate</span><span lang="vi">Giấy chứng nhận</span></a></div></div></article>
+  <article class="row card rv"><img class="logo" src="img/logos/chuyen-tien-giang.webp" width="176" height="176" loading="lazy" alt=""><div class="txt"><div class="hd"><h3><span lang="en">Tien Giang High School for the Gifted</span><span lang="vi">THPT Chuyên Tiền Giang</span></h3><time><b>2021</b> <span>- 2024</span></time></div><p class="org"><span lang="en">Physics specialized class</span><span lang="vi">Lớp chuyên Lý</span></p>
+    <ul class="pts"><li><span lang="en">High school average <span class="n">8.96 / 10</span></span><span lang="vi">Điểm trung bình cấp 3: <span class="n">8.96 / 10</span></span></li></ul></div></article>
+</div></div></section>
 
-<section id="projects" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Projects</div><h2>Analytics &amp; case work</h2></div>
+<section id="experience"><div class="wrap"><h2 class="rv"><span lang="en">Experience</span><span lang="vi">Kinh nghiệm</span></h2><div class="list tl" id="tl">
+  <article class="row card rv"><img class="logo" src="img/logos/vscc-2027.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3>Co-Project Leader</h3><time class="now"><b>08/2026</b> <span>- <span lang="en">Present</span><span lang="vi">Hiện tại</span></span></time></div><p class="org">Vietnam Supply Chain Challenge 2027</p>
+    <ul class="pts">
+      <li><span lang="en">Co-lead a 34-person organizing committee with one Project Leader and one other Co-Project Leader. In direct charge of Academy and HR &amp; Operations, 15 people in total.</span><span lang="vi">Đồng dẫn dắt Ban Tổ chức 34 người cùng 1 Project Leader và 1 Co-Project Leader. Trực tiếp phụ trách ban Academy và ban HR &amp; Operations, tổng 15 người.</span></li>
+      <li><span lang="en">Coordinate industry experts, judges, corporate partners, mentors and advisors.</span><span lang="vi">Làm việc với chuyên gia, giám khảo, doanh nghiệp đối tác, mentor và cố vấn.</span></li>
+      <li><span lang="en">Replanned competition milestones and training schedules around participant needs, stakeholder availability and resource limits.</span><span lang="vi">Lập lại các mốc cuộc thi và lịch training theo nhu cầu thí sinh, lịch của các bên và nguồn lực hiện có.</span></li>
+      <li><span lang="en">Rebuilt the workflow of four departments on shared Google Sheets and Apps Script, with AI support. Manual processing time fell by an estimated 50%.</span><span lang="vi">Xây lại quy trình cho 4 ban trên Google Sheets và Apps Script dùng chung, có AI hỗ trợ. Thời gian xử lý thủ công giảm khoảng 50% (ước tính).</span></li>
+      <li><span lang="en">Split participant sales into clusters and combined follow-up shifts: 123 paid teams, a 53% conversion rate, 1,000+ registrants handled.</span><span lang="vi">Chia sales thí sinh theo cụm và gộp ca follow-up: 123 đội đã thanh toán, tỷ lệ chuyển đổi 53%, xử lý hơn 1.000 lượt đăng ký.</span></li>
+      <li><span lang="en">Ran the academic track: Information Day, The Fresh Connection training and business cases, with academic feedback above 4.8 / 5.</span><span lang="vi">Phụ trách mảng học thuật: Information Day, training The Fresh Connection và business case, phần học thuật được đánh giá trên 4,8 / 5.</span></li>
+    </ul>
+    <div class="pics"><a href="img/vscc/poster.webp" target="_blank" rel="noopener"><img src="img/vscc/poster.webp" width="770" height="1091" loading="lazy" alt=""><span><span lang="en">Announcement</span><span lang="vi">Poster công bố</span></span></a><a href="img/vscc/org-2027.webp" target="_blank" rel="noopener"><img src="img/vscc/org-2027.webp" width="1280" height="720" loading="lazy" alt=""><span><span lang="en">Organizing committee, VSCC 2027</span><span lang="vi">Sơ đồ Ban Tổ chức VSCC 2027</span></span></a></div></div></article>
+  <article class="row card rv"><img class="logo" src="img/logos/vilas-club.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3><span lang="en">Senior, Operations Department</span><span lang="vi">Senior, ban Operations</span></h3><time class="now"><b>04/2026</b> <span>- <span lang="en">Present</span><span lang="vi">Hiện tại</span></span></time></div><p class="org"><span lang="en">VILAS Supply Chain Club, 8th term</span><span lang="vi">VILAS Supply Chain Club, nhiệm kỳ 8</span></p>
+    <div class="pics"><a href="img/vscc/org-club.webp" target="_blank" rel="noopener"><img src="img/vscc/org-club.webp" width="1280" height="720" loading="lazy" alt=""><span><span lang="en">Mentors and seniors, 8th term</span><span lang="vi">Cơ cấu Mentor, Senior nhiệm kỳ 8</span></span></a></div></div></article>
+  <article class="row card rv"><img class="logo" src="img/logos/ascc.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3>Head of HR &amp; Operations</h3><time><b>06/2026</b> <span>- 08/2026</span></time></div><p class="org">Asia Supply Chain Career Events (ASCC) #29, #30</p>
+    <ul class="pts">
+      <li><span lang="en">Led a team of five. Built one Resource Map with the Project Leader, Co-Project Leader and two other Department Heads, which cut allocation time and left no staffing gaps.</span><span lang="vi">Quản lý đội 5 người. Cùng Project Leader, Co-Project Leader và 2 Trưởng ban khác lập một Resource Map chung, rút ngắn thời gian phân bổ và không thiếu người ở khâu nào.</span></li>
+      <li><span lang="en">Wrote the department's operating plans, set up its first standard email process on Mailchimp for partners and attendees, and trained the team on it.</span><span lang="vi">Lập kế hoạch vận hành cho ban, xây quy trình email chuẩn đầu tiên trên Mailchimp để gửi đối tác và người tham dự, rồi hướng dẫn cho cả đội.</span></li>
+      <li><span lang="en">Ran two events with 200+ participants together with Marketing and Academy, solved problems on site and kept the full run-down on time.</span><span lang="vi">Vận hành hai sự kiện hơn 200 người tham dự cùng ban Marketing và Academy, xử lý sự cố tại chỗ và giữ toàn bộ chương trình đúng giờ.</span></li>
+    </ul>
+    <div class="pics"><a href="img/vscc/org-ascc.webp" target="_blank" rel="noopener"><img src="img/vscc/org-ascc.webp" width="1280" height="720" loading="lazy" alt=""><span><span lang="en">Organizing committee, ASCC #29 and #30</span><span lang="vi">Sơ đồ Ban Tổ chức ASCC #29, #30</span></span></a></div></div></article>
+  <article class="row card rv"><img class="logo" src="img/logos/vscc-2026.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3><span lang="en">Member, HR &amp; Operations</span><span lang="vi">Thành viên HR &amp; Operations</span></h3><time><b>08/2025</b> <span>- 03/2026</span></time></div><p class="org">Vietnam Supply Chain Challenge 2026</p>
+    <ul class="pts">
+      <li><span lang="en">Planned and ran operational tasks at each stage of the competition with the Head of HR &amp; Operations and 5+ teammates.</span><span lang="vi">Cùng Trưởng ban HR &amp; Operations và hơn 5 thành viên lập kế hoạch, triển khai công việc vận hành ở từng giai đoạn cuộc thi.</span></li>
+      <li><span lang="en">Led participant sales: coordinated outreach and guided teammates on approaching contestants. The number of registered teams nearly doubled from the previous year.</span><span lang="vi">Phụ trách sales thí sinh: điều phối tiếp cận và hướng dẫn thành viên cách làm việc với thí sinh. Số đội đăng ký tăng gần gấp đôi so với năm trước.</span></li>
+      <li><span lang="en">Managed presentation control, AV setup and live technical support for sessions with 200+ attendees.</span><span lang="vi">Phụ trách trình chiếu, lắp đặt âm thanh hình ảnh và hỗ trợ kỹ thuật trực tiếp cho các buổi hơn 200 người.</span></li>
+      <li><span lang="en">Helped coordinate the team and resolve operational issues during the events.</span><span lang="vi">Hỗ trợ điều phối nội bộ và xử lý vấn đề vận hành trong lúc sự kiện diễn ra.</span></li>
+      <li><span lang="en">Named Best Performing Member of the term.</span><span lang="vi">Nhận danh hiệu Best Performing Member của nhiệm kỳ.</span></li>
+    </ul>
+    <div class="pics"><a href="img/vscc/org-2026.webp" target="_blank" rel="noopener"><img src="img/vscc/org-2026.webp" width="1280" height="720" loading="lazy" alt=""><span><span lang="en">Organizing committee, VSCC 2026</span><span lang="vi">Sơ đồ Ban Tổ chức VSCC 2026</span></span></a></div></div></article>
+  <article class="row card rv"><img class="logo" src="img/logos/ascc.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3><span lang="en">Member, HR &amp; Operations</span><span lang="vi">Thành viên HR &amp; Operations</span></h3><time><b>08/2025</b> <span>- 11/2025</span></time></div><p class="org">Asia Supply Chain Career Events (ASCC) #27, #28</p>
+    <ul class="pts">
+      <li><span lang="en">Prepared event logistics and set up equipment and materials.</span><span lang="vi">Chuẩn bị hậu cần, lắp đặt thiết bị và vật dụng cho sự kiện.</span></li>
+      <li><span lang="en">Coordinated on site and tracked the run-down throughout the program.</span><span lang="vi">Điều phối tại chỗ và theo dõi run-down xuyên suốt chương trình.</span></li>
+    </ul></div></article>
+  <article class="row card rv"><img class="logo" src="img/logos/vilas-club.webp" width="176" height="176" alt=""><div class="txt"><div class="hd"><h3><span lang="en">Member, Operations Department</span><span lang="vi">Thành viên ban Operations</span></h3><time><b>05/2025</b> <span>- 02/2026</span></time></div><p class="org"><span lang="en">VILAS Supply Chain Club, 2025 - 2026 term</span><span lang="vi">VILAS Supply Chain Club, nhiệm kỳ 2025 - 2026</span></p>
+    <ul class="pts">
+      <li><span lang="en">Supported ASCC #27 and #28 from preparation to the end of the program.</span><span lang="vi">Hỗ trợ ASCC #27 và #28 từ khâu chuẩn bị đến khi kết thúc chương trình.</span></li>
+      <li><span lang="en">Worked closely with the rest of the department to finish assigned tasks and keep events running smoothly.</span><span lang="vi">Phối hợp với các thành viên trong ban để hoàn thành công việc được giao và giữ sự kiện diễn ra suôn sẻ.</span></li>
+      <li><span lang="en">Joined internal training on operational workflows and the department's role in large events.</span><span lang="vi">Tham gia training nội bộ về quy trình vận hành và vai trò của ban trong các sự kiện lớn.</span></li>
+    </ul>
+    <div class="pics"><a href="img/vscc/operation-card.webp" target="_blank" rel="noopener"><img src="img/vscc/operation-card.webp" width="638" height="1016" loading="lazy" alt=""><span><span lang="en">Member card</span><span lang="vi">Thẻ thành viên</span></span></a><a href="img/vscc/operation-poster.webp" target="_blank" rel="noopener"><img src="img/vscc/operation-poster.webp" width="857" height="866" loading="lazy" alt=""><span><span lang="en">Operations introduction</span><span lang="vi">Ảnh giới thiệu ban</span></span></a></div></div></article>
+</div></div></section>
 
-    <article class="card feature reveal">
-      <div class="shot">
-        <img src="https://raw.githubusercontent.com/dongsun2305/atliq-mart-supply-chain-analytics/main/images/01_dashboard.png" alt="AtliQ Mart Power BI dashboard showing OTIF, On-Time, In-Full, LIFR and VOFR against targets" loading="lazy">
-      </div>
-      <div class="body">
-        <div class="tag">Featured · Power BI · Nov 2026</div>
-        <h3>Supply Chain Service Level Analytics - AtliQ Mart</h3>
-        <div class="org">VILAS · Power BI for Data Analytics in Supply Chain</div>
-        <div class="kpis">
-          <div class="kpi"><b>29.0%</b><span>OTIF vs 65.9% target</span></div>
-          <div class="kpi"><b>83</b><span>DAX measures</span></div>
-          <div class="kpi"><b>7</b><span>report pages</span></div>
-        </div>
-        <ul>
-          <li>Star-schema Power BI model analyzing 31,729 orders and 57,096 order lines for OTIF, line fill rate and volume fill rate.</li>
-          <li>Traced the 36.9-pp OTIF gap to a few late-heavy customers and short-heavy branches; on-time-but-short orders were the largest failure group (42%).</li>
-          <li>What-if model: late and short orders must both improve by about 58% to reach target. Headline KPIs validated against raw data in Python.</li>
-        </ul>
-        <a class="more" href="https://github.com/dongsun2305/atliq-mart-supply-chain-analytics" target="_blank" rel="noopener">View project on GitHub <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
+<section id="projects"><div class="wrap"><h2 class="rv"><span lang="en">Projects</span><span lang="vi">Dự án</span></h2><div class="list">
+  <article class="p card rv"><header><div><h3>AtliQ Mart Supply Chain Analytics</h3><time>12/2026</time></div><p class="org"><span lang="en">Power BI, VILAS final project, passed with distinction</span><span lang="vi">Power BI, đồ án cuối khóa VILAS, đạt loại Distinction</span></p></header><div class="bd split"><p><span lang="en">AtliQ Mart shipped 96.6% of its volume, but only 29.0% of orders arrived on time and in full. I built a seven-page Power BI report with a star schema and 83 DAX measures to find out why.</span><span lang="vi">AtliQ Mart giao được 96,6% sản lượng nhưng chỉ 29,0% đơn hàng đúng hẹn và đủ hàng. Mình dựng báo cáo Power BI 7 trang với star schema và 83 DAX measure để tìm nguyên nhân.</span></p>
+    <div class="shots">
+      <a id="full" href="img/dashboard.webp" target="_blank" rel="noopener"><img id="shot" src="img/dashboard.webp" width="1280" height="720" alt="AtliQ Mart Power BI report"></a>
+      <div class="thumbs">
+        <button type="button" data-shot="dashboard" aria-pressed="true"><img src="img/dashboard.webp" width="1280" height="720" loading="lazy" alt=""><span lang="en">Overview</span><span lang="vi">Tổng quan</span></button>
+        <button type="button" data-shot="root-cause" aria-pressed="false"><img src="img/root-cause.webp" width="1280" height="720" loading="lazy" alt=""><span lang="en">Root cause</span><span lang="vi">Nguyên nhân gốc</span></button>
+        <button type="button" data-shot="what-if" aria-pressed="false"><img src="img/what-if.webp" width="1280" height="720" loading="lazy" alt="">What-if</button>
+      </div></div>
+    <ul class="pts">
+      <li><span lang="en">Three customers account for 52% of late orders, and they are late in every city.</span><span lang="vi">Ba khách hàng chiếm 52% số đơn trễ, và trễ ở mọi thành phố.</span></li>
+      <li><span lang="en">Seven branches receive a full order only 17-24% of the time. Other branches of the same chains are at <span class="n">58-69%</span>.</span><span lang="vi">Bảy chi nhánh chỉ nhận đủ hàng ở 17-24% số đơn, trong khi chi nhánh khác cùng chuỗi đạt 58-69%.</span></li>
+      <li><span lang="en">To reach the 65.9% target, 58% of both late and short orders have to be fixed.</span><span lang="vi">Để đạt mục tiêu 65,9%, cần xử lý được 58% số đơn trễ và 58% số đơn thiếu.</span></li>
+    </ul>
+    <p class="go"><a href="https://github.com/dongsun2305/atliq-mart-supply-chain-analytics" target="_blank" rel="noopener"><span lang="en">View the project on GitHub</span><span lang="vi">Xem dự án trên GitHub</span></a> <span lang="en">AtliQ Mart is a fictional company with synthetic data.</span><span lang="vi">AtliQ Mart là công ty giả định, dữ liệu giả lập.</span></p></div></article>
+  <article class="p card rv"><header><div><h3><span lang="en">Distribution center location for an FMCG network</span><span lang="vi">Chọn vị trí trung tâm phân phối cho mạng lưới FMCG</span></h3><time>06/2026</time></div><p class="org"><span lang="en">Excel Solver and AHP, team of three, Supply Chain Analyst course at VILAS</span><span lang="vi">Excel Solver và AHP, nhóm 3 người, khóa Supply Chain Analyst tại VILAS</span></p></header><div class="bd full"><p class="lede"><span lang="en">An FMCG company ships to 52 customers in 19 northern provinces straight from its factory in Phu Ly. We looked for the best place to open one distribution center, and chose Yen Phong in Bac Ninh.</span><span lang="vi">Một công ty FMCG giao hàng thẳng từ nhà máy ở Phủ Lý đến 52 khách hàng tại 19 tỉnh phía Bắc. Nhóm đi tìm nơi phù hợp nhất để mở một trung tâm phân phối và chọn Yên Phong, Bắc Ninh.</span></p>
+    <div class="geo"><figure><svg class="map" viewBox="0 0 640 499" role="img" aria-label="Northern Vietnam: 52 customers supplied from Yen Phong, Bac Ninh">
+<path class="land" d="M574 566L571 566L576 566L578 566L570 566L566 566L571 566L575 566L579 566L582 566L586 566L588 566L591 566L583 566L581 566L578 566L573 566L570 566L568 566L565 566L562 566L560 566L557 566L555 566L548 566L542 566L538 566L535 566L528 566L532 566L534 566L537 566L547 566L549 566L554 566L557 566L561 566L564 566L560 566L553 566L549 566L546 566L543 566L538 566L535 566L531 566L528 566L525 566L523 566L519 566L517 566L510 566L506 566L503 566L498 566L494 566L491 566L489 566L486 566L483 566L478 566L475 566L470 566L467 566L463 566L459 566L457 566L455 566L452 566L449 566L445 566L442 566L438 566L434 566L431 566L425 566L421 566L419 566L415 566L412 566L409 566L406 566L385 566L374 566L372 566L363 566L360 566L356 566L350 566L347 566L344 566L341 566L338 566L333 566L328 566L326 566L323 566L320 566L317 566L314 566L311 566L309 566L306 566L303 566L300 566L298 566L294 566L289 566L287 566L284 566L278 566L276 566L272 566L269 566L272 566L275 566L278 566L275 566L271 566L268 566L265 566L262 566L256 566L252 566L249 566L246 566L241 566L234 566L227 566L222 566L220 566L217 566L214 566L211 566L208 566L202 566L196 566L192 566L190 566L186 566L184 566L178 566L174 566L170 566L166 566L162 566L158 566L155 566L150 566L136 565L134 564L131 565L129 566L125 563L121 561L120 560L118 556L114 556L114 553L120 550L122 549L124 545L129 543L131 541L134 540L137 540L138 538L139 534L141 532L143 531L142 527L142 525L142 523L141 521L135 517L134 515L131 508L132 504L134 504L141 507L143 508L145 508L147 505L152 503L157 502L160 501L162 502L167 504L169 508L175 504L177 503L179 504L182 506L184 508L188 510L195 515L200 515L203 513L206 513L208 514L210 513L214 502L217 498L219 497L222 496L224 496L227 493L230 491L233 489L234 485L234 483L231 480L227 480L227 477L230 474L237 469L239 467L241 465L244 463L248 464L250 462L251 460L251 457L251 454L251 452L253 451L252 449L247 446L245 443L245 440L246 438L235 431L229 432L224 434L218 435L214 433L214 428L214 425L215 423L218 421L218 418L217 415L215 414L211 412L209 410L206 406L186 406L181 404L177 402L178 399L185 394L188 389L191 392L194 392L197 391L200 389L208 378L209 375L207 372L200 370L194 367L191 364L190 360L189 358L186 358L183 358L181 357L179 354L177 352L174 351L172 349L170 345L169 343L167 341L164 340L160 341L158 337L156 336L153 334L148 334L146 334L144 332L139 332L133 339L129 340L126 340L123 341L114 344L111 346L109 347L106 347L104 349L102 351L101 354L101 356L101 359L101 361L98 363L96 363L94 366L96 370L94 372L91 373L89 372L86 369L81 364L79 362L71 361L69 360L67 359L65 357L63 353L60 351L58 353L55 354L52 355L46 354L39 350L36 349L34 350L31 350L28 348L25 347L23 346L21 344L17 340L15 336L11 327L8 321L6 319L3 317L0 317L-1 315L-2 313L-3 307L-4 305L-7 304L-8 303L-7 299L-8 296L-11 293L-15 292L-18 293L-17 289L-15 288L-11 287L-9 283L-9 277L-8 274L-4 267L-6 265L-8 266L-11 268L-7 260L-4 257L1 251L3 249L2 244L1 241L1 232L1 229L-1 227L-11 231L-14 230L-15 227L-14 222L-16 216L-18 214L-20 216L-20 227L-22 231L-25 235L-29 237L-37 238L-39 234L-40 231L-40 228L-40 220L-41 215L-45 205L-49 202L-54 200L-59 197L-61 192L-59 189L-61 187L-64 185L-66 183L-68 178L-70 176L-74 173L-83 165L-91 161L-93 158L-94 156L-96 154L-98 152L-100 150L-100 148L-101 146L-103 141L-104 138L-103 136L-101 135L-99 134L-96 135L-94 136L-90 134L-90 132L-89 127L-88 125L-72 108L-72 105L-74 104L-75 101L-72 100L-70 100L-68 98L-67 96L-66 91L-64 88L-61 88L-57 89L-54 91L-53 94L-53 96L-49 98L-48 96L-46 95L-43 98L-40 99L-35 100L-32 101L-25 107L-22 108L-17 109L-15 111L-13 113L-12 115L-11 117L-7 126L-4 128L1 129L5 132L7 133L10 133L12 132L12 130L12 128L14 125L18 123L24 119L24 117L23 115L24 110L27 107L35 103L37 101L40 94L45 85L49 86L53 88L55 91L57 94L57 96L57 99L62 108L66 112L69 113L75 106L75 104L75 98L78 94L79 92L80 88L87 84L97 95L106 103L108 105L110 109L112 111L115 114L118 114L120 116L121 120L124 121L127 123L130 120L130 117L131 113L132 109L134 98L135 94L137 91L140 87L143 85L148 84L159 80L162 80L161 83L160 86L161 89L161 91L163 93L170 96L173 98L176 99L188 91L191 88L199 82L201 79L203 81L204 82L208 81L211 81L215 82L217 82L220 81L223 78L227 72L235 67L236 63L232 45L234 44L237 43L240 40L241 36L242 33L247 36L250 35L255 31L259 29L263 26L275 22L277 21L279 22L282 22L285 21L285 19L286 16L287 13L292 8L296 7L298 11L299 14L300 16L302 17L304 19L307 20L311 20L313 24L316 29L322 34L324 38L324 43L325 46L326 49L337 50L341 51L344 51L348 54L351 55L353 57L355 60L362 68L364 69L366 67L369 66L371 67L376 66L379 65L381 61L392 59L399 60L404 61L408 64L411 68L411 73L415 76L417 77L420 77L422 76L440 72L442 70L443 67L446 67L454 70L457 73L458 75L462 77L464 75L467 74L469 77L472 80L474 84L479 84L482 84L482 87L478 90L476 93L475 98L474 100L471 104L470 106L468 113L464 115L462 113L460 111L459 109L457 110L454 114L451 128L449 131L449 134L450 137L450 143L452 147L455 148L460 148L462 150L466 161L465 164L463 166L464 169L466 172L465 175L467 178L467 183L467 186L464 192L464 195L465 197L469 195L473 191L476 191L478 193L481 195L483 195L488 195L491 196L494 199L496 201L498 203L500 202L502 201L505 200L507 200L509 201L511 203L511 206L510 208L508 210L507 212L507 215L509 217L511 218L516 219L520 221L530 230L535 231L539 230L542 229L546 233L550 243L552 246L556 243L560 239L562 238L564 239L566 241L566 246L570 248L572 248L574 245L577 244L583 245L585 245L593 243L595 242L600 238L604 238L606 238L610 239L613 240L614 243L616 245L621 250L625 254L633 261L630 262L627 265L625 267L623 265L624 262L625 260L624 257L621 255L618 257L617 255L615 260L612 260L612 255L610 257L611 260L609 258L607 256L603 257L605 258L607 260L606 262L607 265L605 265L604 267L602 271L600 271L598 273L594 272L592 271L592 274L590 276L588 278L589 280L586 281L584 284L582 287L579 286L577 284L576 281L574 279L575 283L576 286L572 286L569 286L566 285L560 282L560 285L564 287L561 289L557 289L554 289L555 292L553 294L553 299L554 301L556 302L556 308L555 311L553 313L554 315L553 317L554 321L553 324L550 326L547 326L545 326L542 326L539 326L536 327L537 329L533 333L531 335L528 335L525 334L519 333L517 332L520 326L527 322L524 321L521 323L520 325L519 323L516 325L516 322L515 325L513 322L513 325L511 326L508 324L511 328L510 332L506 333L504 333L500 332L497 330L494 327L492 328L494 332L498 334L499 337L501 338L498 339L495 337L493 335L493 337L492 342L490 339L487 337L484 336L481 334L480 332L482 331L484 331L486 328L483 327L485 325L483 323L480 323L478 324L476 323L472 324L468 324L465 323L468 326L465 326L466 328L467 331L469 333L472 333L475 334L478 335L478 337L477 341L473 339L471 342L474 345L476 347L477 350L477 353L473 352L474 355L475 357L478 360L480 362L482 363L484 370L481 368L480 366L476 367L474 368L471 368L468 367L469 369L471 371L468 374L465 376L461 376L458 373L458 375L460 377L462 380L461 382L459 382L456 385L448 388L450 390L456 387L454 390L456 394L456 397L451 398L449 400L448 402L450 401L453 400L456 399L457 407L456 410L455 412L456 414L456 418L457 420L457 424L453 423L450 420L446 420L448 421L452 422L454 426L454 430L451 431L446 432L442 432L432 434L431 435L428 436L425 441L421 447L418 448L415 453L412 455L409 458L409 456L406 461L403 463L398 465L396 466L396 462L397 459L397 457L396 459L394 465L391 465L389 464L388 463L386 461L384 465L378 470L376 473L377 477L375 482L374 487L371 489L370 490L366 492L369 492L372 492L371 496L370 499L366 499L365 503L362 507L361 509L361 515L358 513L357 517L358 515L359 518L360 524L359 534L359 539L356 542L356 544L357 548L359 553L357 553L357 556L359 558L357 560L354 564L351 564L349 566L347 566L341 566L338 566L336 566L339 566L341 566L344 566L347 566L345 566L342 566L345 566L348 566L350 566L354 566L356 566L361 566L368 566L372 566L376 566L379 566L383 566L388 566L395 566L398 566L401 566L404 566L412 566L416 566L420 566L424 566L427 566L423 566L421 566L424 566L426 566L429 566L432 566L436 566L448 566L444 566L441 566L437 566L441 566L445 566L439 566L436 566L430 566L421 566L419 566L423 566L426 566L431 566L437 566L433 566L431 566L434 566L439 566L443 566L446 566L450 566L454 566L460 566L462 566L465 566L468 566L479 566L502 566L509 566L522 566L525 566L532 566L526 566L529 566L532 566L535 566L538 566L556 566L560 566L571 566L584 566L588 566L583 566L568 566L564 566L573 566L576 566L579 566L582 566L585 566L588 566L585 566L588 566L591 566L594 566L596 566L602 566L606 566L609 566L611 566L614 566L611 566L608 566L612 566L615 566L618 566L620 566L625 566L633 566L635 566L638 566L640 566L646 566L642 566L640 566L643 566L645 566L650 566L653 566L656 566L659 566L653 566L657 566L660 566L663 566L660 566L663 566L666 566L664 566L666 566L670 566L674 566L676 566L674 566L669 566L666 566L669 566L672 566L679 566L682 566L685 566L691 566L711 566L715 566L719 566L716 566L713 566L716 566L720 566L723 566L726 566L729 566L732 566L734 566L737 566L734 566L736 566L738 566L741 566L744 566L748 566L751 566L753 566L751 566L747 566L750 566L747 566L744 566L742 566L745 566L747 566L752 566L760 566L757 566L761 566L764 566L769 566L767 566L773 566L775 566L778 566L782 566L784 566L789 566L787 566L784 566L781 566L786 566L791 566L794 566L797 566L793 566L791 566L788 566L792 566L789 566L791 566L795 566L797 566L792 566L788 566L790 566L793 566L795 566L799 566L801 566L798 566L794 566L797 566L792 566L789 566L793 566L796 566L798 566L795 566L793 566L796 566L799 566L802 566L806 566L809 566L811 566L817 566L814 566L812 566L809 566L807 566L812 566L816 566L818 566L816 566L813 566L811 566L808 566L805 566L802 566L804 566L808 566L805 566L802 566L797 566L793 566L790 566L785 566L787 566L790 566L797 566L799 566L801 566L799 566L797 566L793 566L786 566L782 566L779 566L781 566L784 566L786 566L790 566L787 566L782 566L786 566L783 566L786 566L790 566L795 566L793 566L796 566L792 566L789 566L786 566L784 566L781 566L785 566L782 566L779 566L776 566L780 566L782 566L785 566L790 566L787 566L783 566L779 566L776 566L774 566L770 566L768 566L765 566L762 566L764 566L762 566L757 566L753 566L751 566L745 566L741 566L739 566L733 566L730 566L727 566L724 566L720 566L718 566L715 566L712 566L706 566L704 566L700 566L697 566L694 566L690 566L684 566L681 566L678 566L675 566L671 566L666 566L651 566L647 566L642 566L639 566L634 566L631 566L626 566L621 566L612 566L606 566L600 566L592 566L589 566L586 566L582 566L577 566L572 566L564 566L562 566L557 566L552 566L549 566L545 566L542 566L540 566L535 566L532 566L535 566L530 566L527 566L524 566L521 566L519 566L516 566L512 566L510 566L507 566L510 566L512 566L510 566L506 566L509 566L511 566L508 566L505 566L503 566L495 566L492 566L489 566L487 566L483 566L480 566L477 566L480 566L477 566L475 566L469 566L466 566L463 566L461 566L457 566L460 566L463 566L466 566L469 566L472 566L476 566L478 566L481 566L478 566L471 566L458 566L449 566L444 566L441 566L438 566L443 566L473 566L476 566L479 566L481 566L475 566L471 566L468 566L465 566L459 566L455 566L451 566L445 566L442 566L438 566L428 566L424 566L419 566L425 566L428 566L441 566L444 566L453 566L460 566L467 566L470 566L467 566L463 566L459 566L456 566L453 566L446 566L443 566L432 566L401 566L399 566L403 566L406 566L410 566L414 566L418 566L421 566L428 566L432 566L442 566L446 566L448 566L450 566L453 566L456 566L451 566L448 566L445 566L442 566L440 566L433 566L425 566L414 566L391 566L379 566L374 566L371 566L366 566L362 566L360 566L362 566L370 566L392 566L394 566L407 566L404 566L406 566L402 566L385 566L366 566L353 566L325 566L322 566L316 566L313 566L311 566L308 566L299 566L297 566L294 566L290 566L284 566L280 566L277 566L273 566L270 566L262 566L239 566L236 566L234 566L226 566L223 566L227 566L233 566L236 566L246 566L250 566L253 566L250 566L246 566L242 566L239 566L242 566L245 566L248 566L239 566L234 566L231 566L234 566L236 566L239 566L244 566L250 566L253 566L256 566L264 566L267 566L271 566L268 566L263 566L258 566L255 566L253 566L248 566L245 566L241 566L238 566L235 566L233 566L229 566L224 566L221 566L217 566L214 566L209 566L206 566L201 566L198 566L195 566L198 566L194 566L191 566L188 566L191 566L194 566L199 566L201 566L205 566L210 566L220 566L223 566L229 566L235 566L239 566L242 566L247 566L250 566L263 566L266 566L261 566L259 566L261 566L264 566L267 566L269 566L284 566L289 566L295 566L298 566L302 566L307 566L313 566L316 566L323 566L335 566L339 566L342 566L345 566L348 566L352 566L356 566L360 566L363 566L365 566L368 566L370 566L373 566L378 566L382 566L385 566L388 566L392 566L399 566L402 566L405 566L402 566L399 566L401 566L404 566L401 566L399 566L395 566L392 566L386 566L381 566L373 566L370 566L367 566L363 566L367 566L364 566L360 566L357 566L360 566L363 566L371 566L374 566L377 566L381 566L385 566L390 566L397 566L402 566L411 566L413 566L416 566L419 566L426 566L428 566L433 566L436 566L433 566L435 566L437 566L433 566L437 566L439 566L442 566L446 566L452 566L463 566L468 566L471 566L473 566L477 566L480 566L482 566L493 566L498 566L502 566L505 566L514 566L518 566L521 566L524 566L527 566L535 566L543 566L548 566L551 566L555 566L558 566L560 566L565 566L568 566L571 566L574 566L578 566L576 566L570 566L567 566L579 566L584 566L573 566L571 566L568 566L564 566L562 566L555 566L551 566L549 566L553 566L556 566L559 566L564 566L567 566L569 566L572 566L574 566ZM518 353L520 355L518 354L517 351L517 354L516 357L513 356L517 360L517 362L515 364L514 366L514 363L511 364L513 362L511 361L509 360L509 362L506 361L504 357L502 355L498 353L497 351L497 348L500 347L502 345L503 343L504 346L508 346L510 348L510 345L513 346L514 348L515 350L518 350L520 352L518 353ZM488 343L493 350L494 354L490 354L488 351L486 346L486 343L485 345L486 348L483 347L479 345L479 343L480 339L481 336L486 338L488 340L488 343ZM574 338L577 332L578 330L578 335L577 337L571 346L569 350L566 351L569 347L567 343L570 342L573 340L574 338ZM602 324L608 327L605 327L606 330L605 332L603 334L601 335L603 330L603 328L601 326L602 324ZM575 324L577 322L576 328L575 333L572 337L569 338L566 338L560 340L558 339L561 338L565 336L568 334L570 331L570 328L572 324L574 323L575 321L575 324ZM586 311L583 321L582 325L581 329L578 328L580 326L580 323L582 321L582 316L583 314L586 311ZM581 298L584 297L582 300L578 303L577 305L574 305L572 308L567 313L563 315L557 320L555 318L556 315L558 312L559 309L560 304L561 300L563 301L565 299L564 296L564 292L565 290L567 289L572 294L574 295L574 297L575 300L581 298ZM610 278L598 285L599 283L607 278L609 277ZM617 274L634 272L629 276L626 276L615 279L615 276L618 276L615 276L612 276L616 274ZM555 350L556 352L554 353L551 349L555 350ZM556 341L558 343L555 345L553 345L551 343L553 342L556 341Z"/><g class="flow"><path d="M382 300Q432 308 469 345" stroke-width="1.6"/><path d="M382 300Q434 309 471 348" stroke-width="1.7"/><path d="M382 300Q423 325 442 370" stroke-width="1.1"/><path d="M382 300Q434 295 480 321" stroke-width="1.1"/><path d="M382 300Q455 294 518 333" stroke-width="1.4"/><path d="M382 300Q467 287 543 326" stroke-width="1.1"/><path d="M382 300Q499 238 629 256" stroke-width="1.1"/><path d="M382 300Q408 310 423 334" stroke-width="1.5"/><path d="M382 300Q407 307 424 328" stroke-width="1.3"/><path d="M382 300Q359 284 332 284" stroke-width="2.3"/><path d="M382 300Q372 308 369 320" stroke-width="2.2"/><path d="M382 300Q372 301 364 308" stroke-width="2.2"/><path d="M382 300Q350 294 320 308" stroke-width="2.4"/><path d="M382 300Q393 290 407 289" stroke-width="2.3"/><path d="M382 300Q386 300 390 302" stroke-width="2.3"/><path d="M382 300Q396 246 438 211" stroke-width="1.7"/><path d="M382 300Q381 270 363 246" stroke-width="1.8"/><path d="M382 300Q387 223 346 158" stroke-width="1.0"/><path d="M382 300Q415 194 380 88" stroke-width="1.2"/><path d="M382 300Q346 278 303 281" stroke-width="1.4"/><path d="M382 300Q339 269 286 269" stroke-width="1.6"/><path d="M382 300Q341 222 262 182" stroke-width="1.2"/><path d="M382 300Q354 170 256 80" stroke-width="1.1"/><path d="M382 300Q322 243 241 232" stroke-width="1.4"/><path d="M382 300Q283 171 127 123" stroke-width="1.1"/><path d="M382 300Q254 249 121 281" stroke-width="1.2"/><path d="M382 300Q214 214 28 241" stroke-width="1.0"/><path d="M382 300Q247 166 60 136" stroke-width="0.9"/><path d="M382 300Q378 307 379 314" stroke-width="0.9"/><path d="M382 300Q431 309 465 345" stroke-width="0.9"/><path d="M382 300Q365 305 355 319" stroke-width="0.9"/><path d="M382 300Q460 292 528 332" stroke-width="0.8"/><path d="M382 300Q367 307 359 322" stroke-width="0.8"/><path d="M382 300Q372 309 370 323" stroke-width="0.8"/><path d="M382 300Q368 310 363 327" stroke-width="2.5"/><path d="M382 300Q380 179 449 79" stroke-width="3.2"/><path d="M382 300Q359 284 332 285" stroke-width="0.9"/><path d="M382 300Q340 390 358 487" stroke-width="0.9"/><path d="M382 300Q409 310 426 334" stroke-width="0.9"/><path d="M382 300Q349 281 311 285" stroke-width="0.8"/><path d="M382 300Q458 295 522 334" stroke-width="0.9"/><path d="M382 300Q364 308 355 324" stroke-width="0.9"/><path d="M382 300Q373 308 369 319" stroke-width="0.9"/><path d="M382 300Q368 296 355 301" stroke-width="0.9"/><path d="M382 300Q365 309 357 325" stroke-width="1.0"/><path d="M382 300Q434 309 471 346" stroke-width="0.9"/><path d="M382 300Q394 291 409 290" stroke-width="0.9"/><path d="M382 300Q384 305 383 310" stroke-width="1.0"/><path d="M382 300Q364 310 356 329" stroke-width="0.9"/><path d="M382 300Q282 169 124 121" stroke-width="2.7"/><path d="M382 300Q431 312 464 350" stroke-width="1.1"/><path d="M382 300Q367 310 361 327" stroke-width="0.9"/></g><g class="cust"><circle cx="449" cy="79" r="10.4"/><circle cx="124" cy="121" r="9.5"/><circle cx="363" cy="327" r="9.2"/><circle cx="320" cy="308" r="9.0"/><circle cx="390" cy="302" r="8.8"/><circle cx="332" cy="284" r="8.8"/><circle cx="407" cy="289" r="8.8"/><circle cx="369" cy="320" r="8.6"/><circle cx="364" cy="308" r="8.5"/><circle cx="363" cy="246" r="7.5"/><circle cx="471" cy="348" r="7.2"/><circle cx="438" cy="211" r="7.2"/><circle cx="469" cy="345" r="7.0"/><circle cx="286" cy="269" r="6.9"/><circle cx="423" cy="334" r="6.6"/><circle cx="241" cy="232" r="6.5"/><circle cx="303" cy="281" r="6.3"/><circle cx="518" cy="333" r="6.3"/><circle cx="424" cy="328" r="5.9"/><circle cx="262" cy="182" r="5.8"/><circle cx="380" cy="88" r="5.7"/><circle cx="121" cy="281" r="5.5"/><circle cx="127" cy="123" r="5.4"/><circle cx="256" cy="80" r="5.3"/><circle cx="442" cy="370" r="5.3"/><circle cx="464" cy="350" r="5.1"/><circle cx="543" cy="326" r="5.1"/><circle cx="629" cy="256" r="5.1"/><circle cx="480" cy="321" r="5.0"/><circle cx="357" cy="325" r="4.9"/><circle cx="346" cy="158" r="4.8"/><circle cx="28" cy="241" r="4.4"/><circle cx="383" cy="310" r="4.4"/><circle cx="471" cy="346" r="4.4"/><circle cx="60" cy="136" r="4.2"/><circle cx="369" cy="319" r="4.1"/><circle cx="522" cy="334" r="3.9"/><circle cx="356" cy="329" r="3.9"/><circle cx="355" cy="319" r="3.8"/><circle cx="361" cy="327" r="3.8"/><circle cx="426" cy="334" r="3.7"/><circle cx="409" cy="290" r="3.7"/><circle cx="358" cy="487" r="3.7"/><circle cx="465" cy="345" r="3.7"/><circle cx="355" cy="301" r="3.7"/><circle cx="355" cy="324" r="3.6"/><circle cx="379" cy="314" r="3.6"/><circle cx="332" cy="285" r="3.6"/><circle cx="311" cy="285" r="3.5"/><circle cx="370" cy="323" r="3.3"/><circle cx="359" cy="322" r="3.2"/><circle cx="528" cy="332" r="3.1"/></g><g class="opt"><path d="M369 291l6 6 -6 6 -6 -6z"/><path d="M370 268l6 6 -6 6 -6 -6z"/><path d="M355 303l6 6 -6 6 -6 -6z"/><path d="M467 333l6 6 -6 6 -6 -6z"/></g>
+<path class="lead" d="M387 291L514 68M362 393L196 416"/>
+<circle class="ring" cx="382" cy="300" r="10"/><circle class="dc" cx="382" cy="300" r="9"/>
+<path class="ref" d="M363 396h14l-7 -13zM462 350h14l-7 -13z"/>
+<text x="626" y="44" class="k" text-anchor="end" lang="en">Yen Phong</text><text x="626" y="44" class="k" text-anchor="end" lang="vi">Yên Phong</text>
+<text x="188" y="421" text-anchor="end" lang="en">Factory, Phu Ly</text><text x="188" y="421" text-anchor="end" lang="vi">Nhà máy, Phủ Lý</text><text x="630" y="380" text-anchor="end" lang="en">Hai Phong port</text><text x="630" y="380" text-anchor="end" lang="vi">Cảng Hải Phòng</text>
+</svg>
+      <figcaption><span><i class="k0"></i><span lang="en">Chosen site</span><span lang="vi">Nơi được chọn</span></span><span><i class="k1"></i><span lang="en">Customer, sized by volume</span><span lang="vi">Khách hàng, to theo sản lượng</span></span><span><i class="k2"></i><span lang="en">Other sites compared</span><span lang="vi">Địa điểm khác được so sánh</span></span></figcaption></figure>
+      <div class="cmp"><h4><span lang="en">Five sites compared</span><span lang="vi">So sánh 5 địa điểm</span></h4>
+      <table><thead><tr><th scope="col"><span lang="en">Site</span><span lang="vi">Địa điểm</span></th><th scope="col"><span lang="en">AHP score<br>lower is better</span><span lang="vi">Điểm AHP<br>thấp hơn là tốt hơn</span></th><th scope="col"><span lang="en">Distance above<br>the optimum</span><span lang="vi">Quãng đường<br>so với tối ưu</span></th></tr></thead><tbody><tr><th scope="row"><span lang="en">Yen Phong, Bac Ninh</span><span lang="vi">Yên Phong, Bắc Ninh</span></th><td><span class="bar" style="--v:48.9%"><span lang="en">1.96</span><span lang="vi">1,96</span></span></td><td><span class="bar" style="--v:1.7%"><span lang="en">+0.86%</span><span lang="vi">+0,86%</span></span></td></tr><tr><th scope="row"><span lang="en">Da Phuc, Hanoi</span><span lang="vi">Đa Phúc, Hà Nội</span></th><td><span class="bar" style="--v:59.0%"><span lang="en">2.36</span><span lang="vi">2,36</span></span></td><td><span class="bar" style="--v:0.0%">0%</span></td></tr><tr><th scope="row"><span lang="en">Thang Long, Hanoi</span><span lang="vi">Thăng Long, Hà Nội</span></th><td><span class="bar" style="--v:84.5%"><span lang="en">3.38</span><span lang="vi">3,38</span></span></td><td><span class="bar" style="--v:4.4%"><span lang="en">+2.19%</span><span lang="vi">+2,19%</span></span></td></tr><tr><th scope="row"><span lang="en">VSIP Hai Phong</span><span lang="vi">VSIP Hải Phòng</span></th><td><span class="bar" style="--v:90.2%"><span lang="en">3.61</span><span lang="vi">3,61</span></span></td><td><span class="bar" style="--v:89.5%"><span lang="en">+44.74%</span><span lang="vi">+44,74%</span></span></td></tr><tr><th scope="row"><span lang="en">Thai Nguyen</span><span lang="vi">Thái Nguyên</span></th><td><span class="bar" style="--v:92.3%"><span lang="en">3.69</span><span lang="vi">3,69</span></span></td><td><span class="bar" style="--v:4.0%"><span lang="en">+2.00%</span><span lang="vi">+2,00%</span></span></td></tr></tbody></table>
+      <p class="cap"><span lang="en">Distance is weighted by volume: seven months of sales plus the six-month forecast. Da Phuc is the optimum found by Solver.</span><span lang="vi">Quãng đường có trọng số sản lượng: 7 tháng bán hàng cộng 6 tháng dự báo. Đa Phúc là điểm tối ưu do Solver tìm ra.</span></p></div></div>
+    <ol class="steps">
+      <li><b><span lang="en">Forecast the demand</span><span lang="vi">Dự báo nhu cầu</span></b><span lang="en">Six months ahead, from seven months of sales. Exponential Smoothing gave a 5.88% lower RMSE than Moving Average.</span><span lang="vi">Dự báo 6 tháng tới từ 7 tháng bán hàng. Exponential Smoothing cho RMSE thấp hơn Moving Average 5,88%.</span></li>
+      <li><b><span lang="en">Find the optimum</span><span lang="vi">Tìm điểm tối ưu</span></b><span lang="en">A weighted Center of Gravity model in Excel Solver pointed to Da Phuc, Hanoi.</span><span lang="vi">Mô hình Center of Gravity có trọng số trên Excel Solver cho ra Đa Phúc, Hà Nội.</span></li>
+      <li><b><span lang="en">Score real sites</span><span lang="vi">Chấm điểm thực tế</span></b><span lang="en">AHP on six criteria. Yen Phong is only 0.86% above the optimum, closer to Hai Phong port and already an industrial park.</span><span lang="vi">AHP với 6 tiêu chí. Yên Phong chỉ cao hơn tối ưu 0,86%, gần cảng Hải Phòng hơn và đã là khu công nghiệp.</span></li>
+    </ol>
+    <p class="go"><a href="https://github.com/dongsun2305/distribution-center-location" target="_blank" rel="noopener"><span lang="en">View the project on GitHub</span><span lang="vi">Xem dự án trên GitHub</span></a></p></div></article>
+</div></div></section>
 
-    <div class="projects">
-      <article class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg></div>
-        <div class="tag">Network design · Jun 2026</div>
-        <h3>Distribution Center Location Optimization</h3>
-        <div class="org">VILAS · Supply Chain Analyst capstone (CRISP-DM)</div>
-        <ul>
-          <li>6-month demand forecast for 52 FMCG customers across 19 provinces; Simple Exponential Smoothing chosen for a 5.88% lower RMSE.</li>
-          <li>Weighted Center-of-Gravity model (Excel Solver, GRG Nonlinear) with geocoding and great-circle distance.</li>
-          <li>6-criteria AHP (consistency index 3%) across five sites: pick within 0.86% of optimal cost, plus a 13-month, 3-phase roadmap.</li>
-        </ul>
-        <div class="chips"><span class="chip">Forecasting</span><span class="chip">Excel Solver</span><span class="chip">AHP</span></div>
-      </article>
-      <article class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a5 5 0 0 0 4.39 4.94A5 5 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5 5 0 0 0 3.61-2.96A5 5 0 0 0 21 8V7a2 2 0 0 0-2-2zM5 8V7h2v3.82A3 3 0 0 1 5 8zm14 0a3 3 0 0 1-2 2.82V7h2z"/></svg></div>
-        <div class="tag">Case competition · 2026</div>
-        <h3>LOGISTIHUB 2026: Distribution Decode</h3>
-        <div class="org">Second Runner-Up among 150+ teams</div>
-        <ul>
-          <li>K-means clustering to choose facility locations and segment customer demand for a fertilizer company.</li>
-          <li>MRP/DRP ordering schedules and a CVRP-PD routing model (milk run and backhaul) for a retailer and an EV-battery company.</li>
-        </ul>
-        <div class="chips"><span class="chip">K-means</span><span class="chip">MRP/DRP</span><span class="chip">Routing</span></div>
-      </article>
-      <article class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7.3 7.3 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.61.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96a7 7 0 0 0 1.62.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .5-.42l.36-2.54a7.3 7.3 0 0 0 1.62-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.6a3.6 3.6 0 1 1 3.6-3.6 3.6 3.6 0 0 1-3.6 3.6z"/></svg></div>
-        <div class="tag">Case competition · 2025</div>
-        <h3>LOGICHAIN 2025: The Revomotion</h3>
-        <div class="org">Top 40 among 500+ teams</div>
-        <ul>
-          <li>End-to-end procurement and operations case for an automotive parts manufacturer.</li>
-          <li>Applied MPS-MRP and proposed procurement cost optimization strategies.</li>
-        </ul>
-        <div class="chips"><span class="chip">Procurement</span><span class="chip">MPS-MRP</span></div>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="certificates"><div class="wrap"><h2 class="rv"><span lang="en">Certificates</span><span lang="vi">Chứng chỉ</span></h2><div>
+  <div class="pick"><button type="button" data-f="" aria-pressed="true"><span lang="en">All</span><span lang="vi">Tất cả</span></button><button type="button" data-f="sc" aria-pressed="false"><span lang="en">Supply chain</span><span lang="vi">Chuỗi cung ứng</span></button><button type="button" data-f="bi" aria-pressed="false"><span lang="en">Data and BI</span><span lang="vi">Dữ liệu và BI</span></button><button type="button" data-f="xl" aria-pressed="false">Excel, Office</button></div>
+  <ul class="certs" id="certs">
+    <li class="card rv" data-c="bi"><img src="img/certs/google.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/google.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Google Data Analytics Professional Certificate</h3><p>Google, Coursera</p></div></div><p>03/2026 <a href="https://coursera.org/verify/professional-cert/5X3R76T3YYT9" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="sc"><img src="img/certs/vilas-sca.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/vilas.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Supply Chain Analyst</h3><p>VILAS<span lang="en">, with distinction</span><span lang="vi">, loại Distinction</span></p></div></div><p>06/2026</p></li>
+    <li class="card rv" data-c="bi sc"><img src="img/certs/vilas-pbda.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/vilas.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Power BI for Data Analytics in Supply Chain</h3><p>VILAS<span lang="en">, with distinction</span><span lang="vi">, loại Distinction</span></p></div></div><p>12/2026</p></li>
+    <li class="card rv" data-c="sc"><img src="img/certs/lss.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/aigpe.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Lean Six Sigma White Belt</h3><p>AIGPE, Udemy</p></div></div><p>12/2026 <a href="https://www.udemy.com/certificate/UC-db34357e-a2a9-48b6-813b-8036ddb8ae6a/" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="bi"><img src="img/certs/pbi.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/maven.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Microsoft Power BI Desktop for Business Intelligence</h3><p>Maven Analytics, Udemy</p></div></div><p>09/2025 <a href="https://www.udemy.com/certificate/UC-7b2e29cb-a5cf-45b2-916d-8f66d19732b2/" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="bi xl"><img src="img/certs/xlbi.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/maven.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Excel: Business Intelligence with Power Query &amp; DAX</h3><p>Maven Analytics, Udemy</p></div></div><p>01/2026 <a href="https://www.udemy.com/certificate/UC-55a9df36-e351-48df-aab4-3f26d39d0225/" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="sc"><img src="img/certs/vilas-sce.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/vilas.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Supply Chain Essentials</h3><p>VILAS</p></div></div><p>05/2026</p></li>
+    <li class="card rv" data-c="sc"><img src="img/certs/demand.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><div><h3>Demand Planning (Sales Forecasting and S&amp;OP)</h3><p>Udemy</p></div></div><p>01/2026 <a href="https://www.udemy.com/certificate/UC-2a7c3010-a479-46ff-9372-1a3201efd80e/" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="sc"><img src="img/certs/safety.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><div><h3>Inventory Control &amp; Safety Stock Calculation</h3><p>Udemy</p></div></div><p>01/2026</p></li>
+    <li class="card rv" data-c="sc xl"><img src="img/certs/inventory.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><div><h3>Fundamentals of Inventory Management Using Excel</h3><p>Udemy</p></div></div><p>05/2026 <a href="https://www.udemy.com/certificate/UC-dec1fe8f-a687-49f1-9b93-e2d983dd0101/" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="sc xl"><img src="img/certs/solver.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><div><h3>Logistics Optimization with Excel Solver</h3><p>Udemy</p></div></div><p>03/2026</p></li>
+    <li class="card rv" data-c="xl"><img src="img/certs/mos.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/microsoft.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Microsoft Office Specialist: Associate</h3><p>Microsoft</p></div></div><p>07/2025</p></li>
+    <li class="card rv" data-c="xl"><img src="img/certs/xlnew.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><div><h3>Master NEW Excel Functions in Office 365 &amp; 2021+</h3><p>Udemy</p></div></div><p>03/2026 <a href="https://www.udemy.com/certificate/UC-cbede4eb-c2bd-473a-a0c8-c03b0f0c2741/" target="_blank" rel="noopener"><span lang="en">Verify</span><span lang="vi">Xác thực</span></a></p></li>
+    <li class="card rv" data-c="xl"><img src="img/certs/erx.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/erx.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Master Excel: From A to Z</h3><p>ERX</p></div></div><p>01/2026</p></li>
+    <li class="card rv" data-c=""><img src="img/certs/nestle.webp" width="720" height="450" loading="lazy" alt=""><div class="who"><img class="by" src="img/logos/nestle.webp" width="100" height="100" loading="lazy" alt=""><div><h3>Nestlé E-learning 2026: Resilience</h3><p>Nesternship, Nestlé</p></div></div><p>2026</p></li>
+  </ul>
+  <button class="more" id="more" type="button"><span lang="en">Show all 15 certificates</span><span lang="vi">Xem đủ 15 chứng chỉ</span></button>
+</div></div></section>
 
-<section id="education">
-  <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Education</div><h2>Learning &amp; certifications</h2></div>
-    <div class="edu">
-      <div class="card reveal">
-        <div class="head"><h3>Bachelor of Logistics and Supply Chain Management</h3><span class="date">2024 - 2028 (expected)</span></div>
-        <div class="org">University of Transport Ho Chi Minh City (UTH)</div>
-        <div class="gpa">
-          <div><b>3.71</b><span>GPA / 4.00</span></div>
-          <div><b>4.00</b><span>Inventory Mgmt; Production &amp; Operations Mgmt</span></div>
-        </div>
-        <ul>
-          <li><b>Five-Good Student Award</b> (Institute Level), academic year 2024-2025</li>
-          <li><b>Academic Encouragement Scholarship</b>, semester 1, 2024-2025</li>
-        </ul>
-      </div>
-      <div class="card reveal">
-        <h3 class="small">Certifications</h3>
-        <ul class="certs">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Power BI for Data Analytics in Supply Chain</b><span>VILAS · 11/2026 · Passed with Distinction</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Supply Chain Analyst</b><span>VILAS · 06/2026</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Google Data Analytics Professional Certificate</b><span>Google · 03/2026</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Microsoft Excel: BI with Power Query &amp; DAX</b><span>Maven Analytics · 01/2026</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><div><b>Power BI Desktop for Business Intelligence</b><span>Udemy · 2026</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="awards"><div class="wrap"><h2 class="rv"><span lang="en">Awards</span><span lang="vi">Giải thưởng</span></h2><div class="aw">
+  <article class="a card rv"><img src="img/certs/logistihub.webp" width="720" height="450" loading="lazy" alt=""><div>
+    <div class="top"><h3><span lang="en">Second Runner-Up of 150+ teams</span><span lang="vi">Second Runner-Up, hơn 150 đội</span></h3><time>06/2026</time></div><p class="org">LOGISTIHUB 2026: Distribution Decode</p>
+    <p><span lang="en">Warehouse location with K-means, MRP and DRP schedules, and vehicle routing with pickup and delivery.</span><span lang="vi">Chọn vị trí kho bằng <span class="n">K-means</span>, lập lịch MRP và DRP, định tuyến xe giao và nhận hàng.</span></p></div></article>
+  <article class="a card rv"><img src="img/certs/schallenge.webp" width="720" height="450" loading="lazy" alt=""><div>
+    <div class="top"><h3>Top 30</h3><time>11/2025</time></div><p class="org">SCHALLENGE 2025: Emerald Circulation</p>
+    <p><span lang="en">Cross-border strategy contest by the University of Economics and Law.</span><span lang="vi">Cuộc thi chiến lược xuyên biên giới của Trường Đại học Kinh tế - Luật.</span></p></div></article>
+  <article class="a card rv"><img src="img/certs/logichain.webp" width="720" height="450" loading="lazy" alt=""><div>
+    <div class="top"><h3><span lang="en">Top 40 of 500+ teams</span><span lang="vi">Top 40, hơn 500 đội</span></h3><time>2025</time></div><p class="org">LOGICHAIN 2025: The Revomotion</p>
+    <p><span lang="en">MPS, MRP and production cost for an automotive parts manufacturer.</span><span lang="vi">MPS, MRP và chi phí sản xuất cho một nhà sản xuất phụ tùng ô tô.</span></p></div></article>
+  <article class="a card rv"><img src="img/certs/bpm.webp" width="720" height="450" loading="lazy" alt=""><div>
+    <div class="top"><h3>Best Performing Member</h3><time>2025 - 2026</time></div><p class="org">VILAS Supply Chain Club</p>
+    <p><span lang="en">For contributions to the VSCC 2025-2026 term.</span><span lang="vi">Ghi nhận đóng góp trong nhiệm kỳ VSCC 2025-2026.</span></p></div></article>
+</div></div></section>
 
-<section id="awards" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Recognition</div><h2>Honors &amp; awards</h2></div>
-    <div class="awards">
-      <div class="card award reveal"><div class="rank">Second Runner-Up</div><h3>LOGISTIHUB 2026: Distribution Decode</h3><p>Among 150+ teams · 2026</p></div>
-      <div class="card award reveal"><div class="rank">Top 40</div><h3>LOGICHAIN 2025: The Revomotion</h3><p>Among 500+ teams · 2025</p></div>
-      <div class="card award reveal"><div class="rank">Best Performing Member</div><h3>Operations Department</h3><p>Asia Supply Chain Career Events #27 and #28</p></div>
-      <div class="card award reveal"><div class="rank">Five-Good Student</div><h3>Institute Level Award</h3><p>UTH · Academic year 2024-2025</p></div>
-      <div class="card award reveal"><div class="rank">Scholarship</div><h3>Academic Encouragement Scholarship</h3><p>UTH · Semester 1, 2024-2025</p></div>
-    </div>
-  </div>
-</section>
+<section id="skills"><div class="wrap"><h2 class="rv"><span lang="en">Skills</span><span lang="vi">Kỹ năng</span></h2><dl class="sk rv">
+  <div><dt><span lang="en">Planning</span><span lang="vi">Hoạch định</span></dt><dd><span>Demand forecasting</span><span>MRP</span><span>DRP</span><span>MPS</span><span>Center of Gravity</span><span>AHP</span><span>Vehicle routing</span></dd></div>
+  <div><dt><span lang="en">Data</span><span lang="vi">Dữ liệu</span></dt><dd><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#e0a800"><path d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></svg>Power BI, DAX</span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#217346"><path d="M23 1.5q.41 0 .7.3.3.29.3.7v19q0 .41-.3.7-.29.3-.7.3H7q-.41 0-.7-.3-.3-.29-.3-.7V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87 2.34-3.8H7.46l-1.3 2.4-.05.08-.04.09-.64-1.28-.66-1.29H2.59l2.27 3.82-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/></svg>Excel, Solver, Power Query</span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#8a5a34"><path d="M12 2C7 2 3.500 3.600 3.500 5.700v12.600C3.500 20.400 7 22 12 22s8.500-1.600 8.500-3.700V5.700C20.500 3.600 17 2 12 2m0 2c4.200 0 6.300 1.200 6.500 1.700-.2.500-2.300 1.700-6.500 1.700S5.700 6.200 5.500 5.700C5.700 5.200 7.800 4 12 4m6.500 4.200v3.600c-.2.500-2.300 1.700-6.500 1.700s-6.300-1.200-6.500-1.700V8.200c1.600.8 3.900 1.200 6.500 1.200s4.900-.4 6.500-1.200m0 6.200v3.900c-.2.500-2.300 1.700-6.500 1.700s-6.300-1.200-6.500-1.700v-3.900c1.600.8 3.900 1.200 6.500 1.200s4.900-.4 6.500-1.200"/></svg>
+SQL <small><span lang="en">basic</span><span lang="vi">cơ bản</span></small></span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#3776ab"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>Python <small><span lang="en">basic</span><span lang="vi">cơ bản</span></small></span></dd></div>
+  <div><dt><span lang="en">Automation</span><span lang="vi">Tự động hóa</span></dt><dd><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#34a853"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg>Google Sheets</span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#4285f4"><path d="M12.363 2.54a3.136 3.136 0 0 0-.376.022 2.864 2.864 0 0 0-1.589.828c-.562.58-.82 1.115-.773 1.943-.01.264.193 1.023.272 1.274 1.115 3.546 2.09 6.75 3.26 10.279.08.246.168.486.267.72.02.047.035.046.048-.004.077-.297.174-.612.29-.945.894-2.576 1.772-5.14 2.633-7.696a.345.345 0 0 0 .004-.217 163.054 163.054 0 0 0-1.49-4.572 2.603 2.603 0 0 0-.704-.933c-.55-.46-1.166-.694-1.842-.7Zm9.078.117a2.734 2.734 0 0 0-2.878 1.828l-4.576 13.289a2.734 2.734 0 0 0 1.695 3.475l.12.04a2.734 2.734 0 0 0 3.475-1.694L23.85 6.307a2.734 2.734 0 0 0-1.695-3.476c-.233-.1-.506-.124-.716-.174ZM12.375 3.96a1.396 1.396 0 1 1 0 2.791 1.395 1.395 0 0 1 0-2.79zm8.809.07a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zM5.419 7.605a2.853 2.853 0 0 0-.468.052 2.683 2.683 0 0 0-1.337.627 2.62 2.62 0 0 0-.924 1.833 3.808 3.808 0 0 0 0 .648 2.52 2.52 0 0 0 .673 1.52c.221.238.465.454.732.648 3.043 2.21 6.08 4.43 9.108 6.664a.78.78 0 0 0 .158.089c.03-.043.032-.098.007-.167a17.409 17.409 0 0 0-.317-1.066 532.752 532.752 0 0 1-2.02-6.251 41.91 41.91 0 0 0-.497-1.477c-.967-.849-2.078-1.6-3.023-2.302A3.848 3.848 0 0 0 6.153 7.7a2.388 2.388 0 0 0-.734-.094Zm.02 1.424a1.398 1.398 0 1 1 0 2.796 1.398 1.398 0 0 1 0-2.796zm-2.458 6.792c-.733-.006-1.375.202-1.927.622a2.72 2.72 0 0 0-.95 1.45 2.78 2.78 0 0 0-.09 1.04 2.74 2.74 0 0 0 .695 1.583c.664.578 1.26.85 2 .945 1.42-.005 2.84-.012 4.262-.02h.418c2.277-.003 4.513-.002 6.706.003.148.005.28.003.392-.01.06-.005.091-.031.092-.077a10.656 10.656 0 0 0-.834-.653 488.746 488.746 0 0 1-6.57-4.815.236.236 0 0 0-.14-.047c-1.34-.003-2.691-.01-4.054-.02zm-.19 1.418a1.402 1.402 0 1 1 0 2.803 1.402 1.402 0 0 1 0-2.803zm13.874.002a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg>Apps Script</span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#d97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</span><span><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#2a1a11"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>Codex</span></dd></div>
+  <div><dt><span lang="en">Languages</span><span lang="vi">Ngôn ngữ</span></dt><dd><span><span lang="en">Vietnamese</span><span lang="vi">Tiếng Việt</span> <small><span lang="en">native</span><span lang="vi">tiếng mẹ đẻ</span></small></span><span><span lang="en">English</span><span lang="vi">Tiếng Anh</span> <small><span lang="en">professional working proficiency</span><span lang="vi">dùng được trong công việc</span></small></span></dd></div>
+</dl></div></section>
+</main>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Skills</div><h2>Toolkit</h2></div>
-    <div class="skills">
-      <div class="card reveal">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2v8H3zm4-6h2v14H7zm4 3h2v11h-2zm4-7h2v18h-2zm4 9h2v9h-2z"/></svg>Analytics &amp; BI</h3>
-        <div class="chips"><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">DAX</span><span class="chip">Excel 365</span><span class="chip">Pivot Tables</span><span class="chip">Power Pivot</span><span class="chip">Lookup Functions</span><span class="chip">Solver</span><span class="chip">SQL</span><span class="chip">Python</span></div>
-      </div>
-      <div class="card reveal">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5zM6 18.5A1.5 1.5 0 1 1 7.5 17 1.5 1.5 0 0 1 6 18.5zm13.5-9 1.96 2.5H17V9.5zM18 18.5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5z"/></svg>Supply chain methods</h3>
-        <div class="chips"><span class="chip">Demand forecasting</span><span class="chip">MRP / DRP</span><span class="chip">MPS</span><span class="chip">Center of Gravity</span><span class="chip">AHP</span><span class="chip">Vehicle routing</span><span class="chip">OTIF &amp; fill rate</span></div>
-      </div>
-      <div class="card reveal">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></svg>Project &amp; operations</h3>
-        <div class="chips"><span class="chip">Project planning</span><span class="chip">Resource planning</span><span class="chip">Workflow design</span><span class="chip">Team leadership</span><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">Mailchimp</span><span class="chip">Canva</span></div>
-      </div>
-      <div class="card reveal">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8 8 0 0 1 18.93 8zM12 4.04A14.1 14.1 0 0 1 13.91 8h-3.82A14.1 14.1 0 0 1 12 4.04zM4.26 14a7.82 7.82 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.81 2h2.95a15.65 15.65 0 0 0 1.38 3.56A8 8 0 0 1 5.07 16zM8.02 8H5.07a8 8 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56A15.65 15.65 0 0 0 15.97 16h2.95a8 8 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.82 7.82 0 0 1 0 4z"/></svg>Languages</h3>
-        <div class="chips"><span class="chip">Vietnamese · Native</span><span class="chip">English · Professional working proficiency</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap reveal">
-    <div class="kicker">Contact</div>
-    <h2>Let's connect</h2>
-    <p>Interested in supply planning, procurement or supply chain analytics roles. The fastest way to reach me is LinkedIn or email.</p>
-    <div class="links">
-      <a class="btn primary" href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="mailto:nqbao.vscc@gmail.com">nqbao.vscc@gmail.com</a>
-    </div>
-  </div>
-</section>
-<footer>© 2026 Nguyen Quoc Bao · Ho Chi Minh City, Vietnam</footer>
+<footer id="contact"><div class="wrap">
+  <h2><span lang="en">Contact</span><span lang="vi">Liên hệ</span></h2>
+  <p><span lang="en">Ho Chi Minh City. Available full-time from January 2027.</span><span lang="vi">TP.HCM. Có thể làm toàn thời gian từ tháng 01/2027.</span></p>
+  <ul class="reach">
+    <li><a href="mailto:nqbao.vscc@gmail.com"><i><svg viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.320 2.690 6 6 6"/><path fill="#34a853" d="M120 108h14c3.320 0 6-2.690 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.420-8.470-11.650-14.400-7.200"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.600-4.200c-5.940-4.450-14.400-.220-14.400 7.200"/></svg></i><span><b>Email</b>nqbao.vscc@gmail.com</span></a></li>
+    <li><a href="https://www.linkedin.com/in/quocbaolscm" target="_blank" rel="noopener"><i><svg style="fill:#0a66c2" class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></i><span><b>LinkedIn</b>quocbaolscm</span></a></li>
+    <li><a href="https://github.com/dongsun2305" target="_blank" rel="noopener"><i><svg style="fill:#181717" class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></i><span><b>GitHub</b>dongsun2305</span></a></li>
+    <li><a href="https://www.facebook.com/nguyen.quoc.bao.441684" target="_blank" rel="noopener"><i><svg style="fill:#0866ff" class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></i><span><b>Facebook</b>nguyen.quoc.bao.441684</span></a></li>
+  </ul>
+  <p class="src"><span lang="en">Cover footage: <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a></span><span lang="vi">Video đầu trang: <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a></span></p>
+</div></footer>
 
 <script>
-  const nav = document.getElementById('nav');
-  const links = [...document.querySelectorAll('nav ul a')];
-  const onScroll = () => {
-    nav.classList.toggle("scrolled", window.scrollY > 40);
-    if (innerHeight + scrollY >= document.body.scrollHeight - 4) links.forEach(a => a.classList.toggle("active", a.hash === "#contact"));
+  const $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)], root = document.documentElement;
+  const press = (group, b) => group.forEach(o => o.setAttribute('aria-pressed', o === b));
+
+  const langs = all('[data-lang]');
+  function setLang(l) {
+    root.lang = l; press(langs, langs.find(b => b.dataset.lang === l));
+    document.title = l === 'vi' ? 'Nguyễn Quốc Bảo | Supply Chain' : 'Nguyen Quoc Bao | Supply Chain';
+  }
+  langs.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  setLang(root.lang);
+
+  // Certificates: the first six, or everything that matches once a filter or "show all" is used
+  const certs = [...$('certs').children], filters = all('[data-f]');
+  function show(f, every) {
+    certs.forEach((li, i) => li.hidden = f ? !li.dataset.c.split(' ').includes(f) : !every && i > 5);
+    $('more').hidden = !!f || every;
+  }
+  filters.forEach(b => b.addEventListener('click', () => { press(filters, b); show(b.dataset.f, false); }));
+  $('more').addEventListener('click', () => show('', true));
+  show('', false);
+
+  // Report pages change by themselves while on screen, until the visitor takes over
+  const shots = all('[data-shot]'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const page = b => { press(shots, b); $('shot').src = $('full').href = `img/${b.dataset.shot}.webp`; };
+  let onScreen = false, auto = !calm && setInterval(() => {
+    if (onScreen && !document.hidden) page(shots[(shots.findIndex(b => b.getAttribute('aria-pressed') === 'true') + 1) % shots.length]);
+  }, 4500);
+  const box = $('shot').closest('.shots'), halt = () => clearInterval(auto);
+  new IntersectionObserver(([e]) => onScreen = e.isIntersecting, { threshold: .4 }).observe(box);
+  ['pointerenter', 'focusin'].forEach(n => box.addEventListener(n, halt));
+  shots.forEach(b => b.addEventListener('click', () => { halt(); page(b); }));
+
+  // Timeline fills up while scrolling
+  const tl = $('tl'), stops = all('#tl .row');
+  const track = () => {
+    const y = innerHeight * .6, r = tl.getBoundingClientRect();
+    tl.style.setProperty('--p', Math.min(1, Math.max(0, (y - r.top) / r.height)));
+    stops.forEach(s => s.classList.toggle('past', s.getBoundingClientRect().top + 44 < y));
   };
-  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+  ['scroll', 'resize'].forEach(n => addEventListener(n, track, { passive: true })); track();
 
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Fade in once, count the highlights up once
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  all('.rv').forEach(e => seen.observe(e));
+  if (!calm) all('[data-n]').forEach(el => {
+    const to = +el.dataset.n, d = (el.dataset.n.split('.')[1] || '').length, t0 = performance.now() + 250;
+    (function step(now) { const k = Math.min(1, Math.max(0, now - t0) / 1300); el.textContent = (to * (1 - (1 - k) ** 3)).toFixed(d); if (k < 1) requestAnimationFrame(step); })(t0);
+  });
 
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+  // Cover footage: plays only while on screen, never for visitors who prefer less motion
+  const cover = $('cover'), freeze = $('freeze');
+  let moving = !calm && !navigator.connection?.saveData, shown = false;
+  const roll = () => { moving && shown ? cover.play().catch(() => {}) : cover.pause(); freeze.setAttribute('aria-pressed', !moving); };
+  freeze.addEventListener('click', () => { moving = !moving; roll(); });
+  new IntersectionObserver(([e]) => { shown = e.isIntersecting; roll(); }).observe(cover);
+
+  const links = all('#nav a'), toggle = o => { $('bar').classList.toggle('open', o); $('menu').setAttribute('aria-expanded', o); };
+  $('menu').addEventListener('click', () => toggle(!$('bar').classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => toggle(false)));
+  const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id))), { rootMargin: '-40% 0px -55% 0px' });
+  all('section').forEach(s => spy.observe(s));
 </script>
 </body>
 </html>
